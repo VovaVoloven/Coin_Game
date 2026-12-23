@@ -8,10 +8,10 @@ Audited on 23 December 2026 against `main` at `72da655`. Updated the same day fo
 
 ## Now
 
-Work on these one at a time, in this order. Each has its own project thread waiting for Vova's first answer.
+Work on these one at a time, in this order. They share a project thread, which is waiting for Vova's first answer.
 
-1. **B3**, items passing through the tower
-2. **B8**, then **B7**, the hidden quit spot and the high score display
+1. **B8**, the hidden quit spot
+2. **B7**, the high score display
 
 After those, the suggested next bug is **B2**.
 
@@ -20,7 +20,6 @@ After those, the suggested next bug is **B2**.
 | ID | Bug (what the player sees) | Location | Status | Severity | Effort |
 |---|---|---|---|---|---|
 | B2 | After the first chest there are no more objectives; "Objective Completed!" stays on screen for the rest of the run | `objective.py`, `ObjectiveManager`; `settings.py`, `init` | Confirmed | High | M |
-| B3 | The tower sometimes passes straight through bombs and coins | `collisions.py`, `SpatialHash.query` | Confirmed | High | S |
 | B4 | Opening the chest usually makes you drink the slow-down potion at once, with no chance to avoid it | `game_elements.py`, `Chest.on_collision` / `RewardMixin` | Confirmed | Medium | S |
 | B5 | Moving diagonally into a wall cuts your speed sharply | `character.py`, `Character.update` | Confirmed (whether it feels wrong needs a playtest) | Medium | M |
 | B6 | A replacement bomb can appear right next to you | `game_elements.py`, `Obstacle.spawn` | Suspected (distances measured, unfairness needs a playtest) | Medium | S |
@@ -38,7 +37,6 @@ After those, the suggested next bug is **B2**.
 ### Evidence and how to see each one
 
 - **B2:** Three test objectives were registered and all their targets were met; only the first one fired. For the design of the fix: in Vova's playtest with the debug keys, 20 to 30 coins' worth of speed took two or three slow-down potions to bring back under control, but a run gives only one chest.
-- **B3:** The tower missed 12% of random bomb overlaps and 16% of coin overlaps. Moving sideways, it passed completely through a bomb in 10% of tested positions. The cookie missed none. To see it, pick the tower and let a bomb or coin meet the middle of its side.
 - **B4:** In simulated straight-line approaches, the slow-down potion was taken in 76% to 95% of openings, typically 1 frame after the chest opened (5 to 9 frames when approaching from above).
 - **B5:** At 10 coins, holding Right and Down along the right wall gives about 430 px/s, against 1300 px/s for Down alone. To check the feel, collect 10 coins and try both.
 - **B6:** Over 1,500 spawns, the nearest bomb was 5 px away, 6% were within 50 px and 14% within 100 px. At 10 coins you cover 100 px in under 0.1 s. To confirm, play five runs and count the hits you had no time to avoid.
@@ -103,7 +101,7 @@ Start with the characters. To decide before steps 2 and 3: when does the floor c
 
 Vova is not sure the tower should stay a normal choice, and suggested a secret skin or easter egg. This is not decided.
 
-- **Do first:** L2 step 1, because without the tower the lobby has only the cookie. B3 also still needs fixing, because a secret tower has the same collision bug.
+- **Do first:** L2 step 1, because without the tower the lobby has only the cookie.
 - **To decide:** whether to do it at all, how the player unlocks the tower, and whether the unlock is remembered after closing the game.
 
 ## Decision for Vova
@@ -114,7 +112,7 @@ Vova is not sure the tower should stay a normal choice, and suggested a secret s
 
 - **Q1:** `make_survive_objective` counts time from when it is created, not from the start of the run. Nothing uses it yet, but it will matter if B2 leads to a survival objective.
 - **Q2:** The current state is stored twice, in `settings.GAME_STATE` and in `StateMachine.current`.
-- **Q3:** Comments that do not match the code: `settings.py` says 50 coins (also in the name `reward_collect_50`) but the target is 10; the `SpatialHash.insert` and `query` docstrings describe top-left-corner hashing, but items go into every cell they overlap.
+- **Q3:** Comments that do not match the code: `settings.py` says 50 coins (also in the name `reward_collect_50`) but the target is 10.
 - **Q4:** Unused code: imports in `level.py`, `lobby.py` and `collisions.py`, `PreviewSprite.upgrade`, and `src/spikes.png`, which is also the only image left from the old art. The new images in the `src/` subfolders are not loaded yet either, but they are waiting for L2.
 - **Q5:** Each random spawn loads its image from disk twice. It measured about 0.3 ms, so it is not urgent.
 
@@ -125,7 +123,6 @@ Update each line once the related bug is settled, because the fix may make the R
 | README says | What the code does | Related |
 |---|---|---|
 | Objectives run in sequence | Only the first one runs | B2 |
-| Nothing is missed at cell corners; items near the player's corners are enough | The tower misses items | B3 |
 | A corrupt save falls back to defaults | True for some kinds of damage only | B9 |
 | Spawning avoids existing sprites | The chest and its potions do not check, and starting items ignore the buttons | B11, B12 |
 | HUD text is only re-rendered when a value changes | The objective text is re-rendered every frame | none |
@@ -143,3 +140,4 @@ The save location in the README is correct.
 - **B1**, the slow-down potion (PR #4, 23 December 2026). At 10 coins it cut top speed from 1300 to 195 px/s; now it cuts it to 780, and the speed holds steady. Checked with a headless script at 0 to 40 coins and with up to four potions in a row. Vova played it with the debug keys and kept the cut at 40%.
 - **I2**, the debug overlay (PR #5, 23 December 2026). F3 shows live movement stats. While it is showing, P spawns a slow-down potion and C adds 10 coins' worth of speed without changing the score.
 - **Q6**, named movement numbers (PR #6, 23 December 2026). `Coin` and `ReduceSpeedPotion` own the strength of their effects, and `Character` owns its starting values and limits. Thrust and max speed gains can now be tuned separately. Speeds in play are unchanged.
+- **B3**, items passing through the tower (23 December 2026). The tower missed 12% of bomb overlaps and 16% of coin overlaps; now it misses none. The collision grid's cells are sized from the character's longest side, so future skins of any size work too. Checked with 20,000 random positions for each character and item, and played by Vova. The `SpatialHash` docstrings and the README's collision section now match the code.
