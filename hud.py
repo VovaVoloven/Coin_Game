@@ -46,17 +46,17 @@ class HUD:
                 
             if player.thrust != self._last['thrust']:
                 self._surf['thrust'] = self.font.render(
-                    f"Thrust:{player.thrust}", True, (204, 204, 204)
+                    f"Thrust:{player.thrust:.1f}", True, (204, 204, 204)
                 )
                 self._last['thrust'] = player.thrust
             if player.base_speed != self._last['base_speed']:
                 self._surf['base_speed'] = self.font.render(
-                    f"Base Speed:{player.base_speed}", True, (204, 204, 204)
+                    f"Base Speed:{player.base_speed:.1f}", True, (204, 204, 204)
                 )
                 self._last['base_speed'] = player.base_speed
             if player.max_speed != self._last['max_speed']:
                 self._surf['max_speed'] = self.font.render(
-                    f"Max Speed:{player.max_speed}", True, (204, 204, 204)
+                    f"Max Speed:{player.max_speed:.1f}", True, (204, 204, 204)
                 )
                 self._last['max_speed'] = player.max_speed
             

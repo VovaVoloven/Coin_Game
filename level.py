@@ -2,7 +2,7 @@ import sys
 import pygame
 from pygame.locals import QUIT, MOUSEBUTTONDOWN, K_w, K_s, K_a, K_d
 import settings
-from game_elements import Coin, Bomb, HealthPotion, Chest, Button
+from game_elements import Coin, Bomb, HealthPotion, ReduceSpeedPotion, Chest, Button
 from character import Character
 from collisions import check_collisions
 from game_over import show_game_over
@@ -50,6 +50,12 @@ def level_loop():
             if ev.type == pygame.KEYDOWN:
                 if ev.key == pygame.K_F3:
                     is_debug_on = not is_debug_on
+                    
+                if ev.key == pygame.K_p and is_debug_on:
+                    ReduceSpeedPotion.spawn(settings.GAME_SPRITES, settings.REDUCE_SPEED_POTIONS)
+                    
+                if ev.key == pygame.K_c and is_debug_on:
+                    player.add_speed(10)
 
             if ev.type == MOUSEBUTTONDOWN:
                 for btn in settings.BUTTONS:
