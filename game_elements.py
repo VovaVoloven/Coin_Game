@@ -1,3 +1,4 @@
+from typing import Final
 import pygame
 import random
 import settings
@@ -81,15 +82,24 @@ class RewardMixin:
         return self._frames_to_activate <= 0
             
 class Coin(Obstacle):
-    ICON_KEY = 'coin'
-    TARGET_GROUP = lambda: settings.COINS
+    
+    TARGET_GROUP    : Final = lambda: settings.COINS
+    ICON_KEY        : Final = 'coin'
+    BASE_SPEED_GAIN : Final = 20
+    MAX_SPEED_GAIN  : Final = 50
+    THRUST_GAIN     : Final = 50
     
     def __init__(self, position=None):
         super().__init__(position)
         
     def on_collision(self, character):
         settings.change_points(1)
-        character.add_speed(1)
+
+        character.add_speed(
+            base_speed_gain = self.BASE_SPEED_GAIN,
+            max_speed_gain = self.MAX_SPEED_GAIN,
+            thrust_gain     = self.THRUST_GAIN
+        )
         # Respawn another coin
         Coin.spawn(settings.GAME_SPRITES, settings.COINS)
 
@@ -128,14 +138,22 @@ class MaxHealthPotion(RewardMixin, Obstacle):
         settings.change_health(settings.max_health - settings.health)
         
 class ReduceSpeedPotion(RewardMixin, Obstacle):
-    ICON_KEY = 'reduce_speed_potion'
-    TARGET_GROUP = lambda: settings.REDUCE_SPEED_POTIONS
+    
+    TARGET_GROUP   : Final = lambda: settings.REDUCE_SPEED_POTIONS
+    ICON_KEY       : Final = 'reduce_speed_potion'
+    BASE_SPEED_MUL : Final = 0.6
+    MAX_SPEED_MUL  : Final = 0.6
+    THRUST_MUL     : Final = 0.6
     
     def __init__(self, position=None):
         super().__init__(position)
     
     def on_collision(self, character):
-        character.multiply_speed(0.6)
+        character.multiply_speed(
+            base_speed_mul = self.BASE_SPEED_MUL,
+            max_speed_mul  = self.MAX_SPEED_MUL,
+            thrust_mul     = self.THRUST_MUL
+        )
 
 class Chest(Obstacle):
     ICON_KEY = 'chest'

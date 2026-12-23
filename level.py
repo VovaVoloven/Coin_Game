@@ -55,7 +55,12 @@ def level_loop():
                     ReduceSpeedPotion.spawn(settings.GAME_SPRITES, settings.REDUCE_SPEED_POTIONS)
                     
                 if ev.key == pygame.K_c and is_debug_on:
-                    player.add_speed(10)
+                    amount = 10
+                    player.add_speed(
+                        base_speed_gain = amount*Coin.BASE_SPEED_GAIN,
+                        max_speed_gain = amount*Coin.MAX_SPEED_GAIN,
+                        thrust_gain     = amount*Coin.THRUST_GAIN
+                    )
 
             if ev.type == MOUSEBUTTONDOWN:
                 for btn in settings.BUTTONS:
