@@ -89,7 +89,7 @@ class Coin(Obstacle):
         
     def on_collision(self, character):
         settings.change_points(1)
-        character.change_speed(1)
+        character.add_speed(1)
         # Respawn another coin
         Coin.spawn(settings.GAME_SPRITES, settings.COINS)
 
@@ -135,7 +135,7 @@ class ReduceSpeedPotion(RewardMixin, Obstacle):
         super().__init__(position)
     
     def on_collision(self, character):
-        character.change_speed(-20)
+        character.multiply_speed(0.6)
 
 class Chest(Obstacle):
     ICON_KEY = 'chest'
