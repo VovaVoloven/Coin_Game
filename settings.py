@@ -8,11 +8,12 @@ def init():
     pygame.init()
 
     # Window
-    global WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_DIMENSIONS, SCREEN, CLOCK
+    global WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_DIMENSIONS, SCREEN, CLOCK, DEBUG
     WINDOW_WIDTH, WINDOW_HEIGHT = 1275, 690
     WINDOW_DIMENSIONS = (WINDOW_WIDTH, WINDOW_HEIGHT)
     SCREEN = pygame.display.set_mode(WINDOW_DIMENSIONS)
     CLOCK = pygame.time.Clock()
+    DEBUG = False
 
     # Assets
     global ICONS, SKINS, BACKGROUND_IMG
@@ -50,16 +51,16 @@ def init():
     global LOBBY_SPRITES, GAME_SPRITES, BUTTONS
     global COINS, BOMBS, CHESTS, OBSTACLES
     global HEALTH_POTIONS, MAX_HEALTH_POTIONS, REDUCE_SPEED_POTIONS
-    LOBBY_SPRITES     = pygame.sprite.Group()
-    GAME_SPRITES      = pygame.sprite.Group()
-    BUTTONS           = pygame.sprite.Group()
-    COINS             = pygame.sprite.Group()
-    BOMBS             = pygame.sprite.Group()
-    HEALTH_POTIONS    = pygame.sprite.Group()
-    MAX_HEALTH_POTIONS = pygame.sprite.Group()
+    LOBBY_SPRITES        = pygame.sprite.Group()
+    GAME_SPRITES         = pygame.sprite.Group()
+    BUTTONS              = pygame.sprite.Group()
+    COINS                = pygame.sprite.Group()
+    BOMBS                = pygame.sprite.Group()
+    HEALTH_POTIONS       = pygame.sprite.Group()
+    MAX_HEALTH_POTIONS   = pygame.sprite.Group()
     REDUCE_SPEED_POTIONS = pygame.sprite.Group()
-    CHESTS            = pygame.sprite.Group()
-    OBSTACLES         = pygame.sprite.Group()
+    CHESTS               = pygame.sprite.Group()
+    OBSTACLES            = pygame.sprite.Group()
 
     # FSM states
     global STATE_LOBBY, STATE_PLAY, STATE_QUIT, GAME_STATE

@@ -2,7 +2,7 @@ import sys
 import pygame
 from pygame.locals import QUIT, MOUSEBUTTONDOWN, K_w, K_s, K_a, K_d
 import settings
-from game_elements import Coin, Bomb, HealthPotion, Chest, Button
+from game_elements import Coin, Bomb, HealthPotion, ReduceSpeedPotion, Chest, Button
 from character import Character
 from collisions import check_collisions
 from game_over import show_game_over
@@ -13,7 +13,7 @@ from objective import ObjectiveManager
 def level_loop():
     # 1) Start a fresh session
     settings.reset()
-
+    is_debug_on = settings.DEBUG
     screen = settings.SCREEN
     clock  = settings.CLOCK
     w, h   = settings.WINDOW_DIMENSIONS
@@ -47,6 +47,16 @@ def level_loop():
             if ev.type == QUIT:
                 ObjectiveManager.reset()
                 return settings.STATE_QUIT
+            if ev.type == pygame.KEYDOWN:
+                if ev.key == pygame.K_F3:
+                    is_debug_on = not is_debug_on
+                    
+                if ev.key == pygame.K_p and is_debug_on:
+                    ReduceSpeedPotion.spawn(settings.GAME_SPRITES, settings.REDUCE_SPEED_POTIONS)
+                    
+                if ev.key == pygame.K_c and is_debug_on:
+                    player.add_speed(10)
+
             if ev.type == MOUSEBUTTONDOWN:
                 for btn in settings.BUTTONS:
                     btn.handle_event(ev)
@@ -82,7 +92,7 @@ def level_loop():
         # --- Drawing ---
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
-        hud.draw(screen)
+        hud.draw(screen, is_debug_on, player)
         # Draw current objective
         ObjectiveManager.draw_current(screen, hud.font, position=(10, 100))
         pygame.display.flip()
