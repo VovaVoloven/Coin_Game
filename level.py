@@ -88,6 +88,8 @@ def level_loop():
         if result == 'game_over':
             show_game_over(settings.SCREEN)
             ObjectiveManager.reset()
+            settings.GAME_SPRITES.empty()
+            settings.BUTTONS.empty()
             settings.change_state(settings.STATE_LOBBY)
             return settings.STATE_LOBBY
         
