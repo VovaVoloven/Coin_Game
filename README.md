@@ -105,3 +105,9 @@ stateDiagram-v2
 ## Development notes
 
 The repo's Claude Code settings deny AI edits to the Python source files and ask before running PyInstaller, so any AI assistance stays advisory.
+
+## Art
+
+The pixel art in `src/` was made for this game with AI assistance (Claude), replacing earlier placeholder images. It uses 4-pixel blocks, or 2-pixel blocks for the small Lobby and Exit buttons.
+
+An image's size sets its hit area, so keep a replacement image the same size as the original. `src/skins/`, `src/coins/`, `src/bombs/` and `src/backgrounds/` hold extra variants that the game does not load yet.
