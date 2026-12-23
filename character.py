@@ -16,28 +16,42 @@ class Character(pygame.sprite.Sprite):
         self.rect.topleft = (round(self.pos.x), round(self.pos.y))
 
         # Movement & physics parameters
+        self.max_speed   = 800.0                       # px/sec high cap
+        self.min_speed   = 400.0                       # px/sec low cap
         self.vel         = pygame.math.Vector2(0, 0)   # current velocity (px/sec)
-        self.base_speed  = 400.0                       # px/sec minimum when input begins
+        self.base_speed  = self.min_speed              # px/sec minimum when input begins
         self.thrust      = 200.0                       # px/sec² base acceleration
         self.thrust_gain = 50.0                        # px/sec² added per coin
         self.damping     = 6.0                         # per second (exponential braking)
-        self.max_speed   = 800.0                       # px/sec cap
+
 
         # Movement bounds
         self.max_x = w - self.rect.width
         self.max_y = h - self.rect.height
 
-    def change_speed(self, delta):
+    def add_speed(self, delta):
         """Called on coin pickup: permanently improve speed and acceleration."""
         # 1) Raise your base take‑off speed so you see an instant jump
         base_gain = 20.0
-        self.base_speed = min(self.max_speed, self.base_speed + delta*base_gain)
+        self.base_speed = max(self.min_speed, min(self.base_speed + delta * base_gain, self.max_speed))
 
         # 2) Raise your thrust so future acceleration is quicker
         self.thrust += delta*self.thrust_gain
 
         # 3) Raise your max_speed so you can go faster overall
-        self.max_speed += delta*self.thrust_gain
+        self.max_speed = max(self.min_speed, self.max_speed+delta*self.thrust_gain)
+        
+    def multiply_speed(self, frac):
+        """
+        Scale base speed, thrust and max speed by frac (0.6 removes 40%).
+        Neither speed can fall below min_speed.
+        """
+        
+        self.base_speed = max(self.min_speed, min(frac*self.base_speed, self.max_speed))
+        
+        self.thrust = frac*self.thrust
+        
+        self.max_speed = max(self.min_speed, frac*self.max_speed)
 
     def update(self, dt):
         """Call each frame with dt = seconds since last frame."""
