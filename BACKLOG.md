@@ -8,12 +8,8 @@ Audited on 23 December 2026 against `main` at `72da655`. Updated the same day fo
 
 ## Now
 
-Work on these one at a time, in this order. They share a project thread, which is waiting for Vova's first answer.
-
-1. **B8**, the hidden quit spot
-2. **B7**, the high score display
-
-After those, the suggested next bug is **B2**.
+1. **D1**, keep a new record when the player leaves a run early
+2. **B2**, no more objectives after the first chest
 
 ## Bugs, ranked by effect on the player
 
@@ -23,8 +19,6 @@ After those, the suggested next bug is **B2**.
 | B4 | Opening the chest usually makes you drink the slow-down potion at once, with no chance to avoid it | `game_elements.py`, `Chest.on_collision` / `RewardMixin` | Confirmed | Medium | S |
 | B5 | Moving diagonally into a wall cuts your speed sharply | `character.py`, `Character.update` | Confirmed (whether it feels wrong needs a playtest) | Medium | M |
 | B6 | A replacement bomb can appear right next to you | `game_elements.py`, `Obstacle.spawn` | Suspected (distances measured, unfairness needs a playtest) | Medium | S |
-| B7 | "High" on the HUD starts at 0 and always equals your score | `hud.py`, `HUD.draw` | Confirmed | Medium | S |
-| B8 | After a game over, an invisible spot at the top right of the lobby quits the game | `level.py`, `level_loop` | Confirmed | Medium | S |
 | B9 | Some damaged save files crash the game, at launch or at the game-over screen | `persistence.py`, `load`; `settings.py`, `save_high_score` | Confirmed | Medium | S |
 | B10 | A click during the game-over screen acts on the lobby afterwards, and can start a new run | `game_over.py`, `show_game_over` | Confirmed | Low | S |
 | B11 | The chest appears off-centre, and can open on you before you see it | `settings.py`, `reward_collect_50` | Confirmed | Low | S |
@@ -40,8 +34,6 @@ After those, the suggested next bug is **B2**.
 - **B4:** In simulated straight-line approaches, the slow-down potion was taken in 76% to 95% of openings, typically 1 frame after the chest opened (5 to 9 frames when approaching from above).
 - **B5:** At 10 coins, holding Right and Down along the right wall gives about 430 px/s, against 1300 px/s for Down alone. To check the feel, collect 10 coins and try both.
 - **B6:** Over 1,500 spawns, the nearest bomb was 5 px away, 6% were within 50 px and 14% within 100 px. At 10 coins you cover 100 px in under 0.1 s. To confirm, play five runs and count the hits you had no time to avoid.
-- **B7:** With a saved record of 42, the HUD showed "High: 0", then "High: 3" at 3 points.
-- **B8:** End a run, then click the empty background at about (1235, 60) in the lobby.
 - **B9:** A file that is not valid UTF-8 crashes at launch. A `high_score` of `null` or text loads, then crashes at game over. Truncated, empty and non-dictionary files are handled correctly.
 - **B10:** Click where the Start button will be while "GAME OVER" is showing.
 - **B11:** The chest's centre is (701, 409); the screen's centre is (637, 345). About 11% of random cookie positions already touch the chest when it appears.
@@ -104,9 +96,10 @@ Vova is not sure the tower should stay a normal choice, and suggested a secret s
 - **Do first:** L2 step 1, because without the tower the lobby has only the cookie.
 - **To decide:** whether to do it at all, how the player unlocks the tower, and whether the unlock is remembered after closing the game.
 
-## Decision for Vova
+## Rule change
 
-- **D1:** Leaving a run early loses a new record. The README documents this, so it is not listed as a bug. Keep it or change it?
+- **D1:** Leaving a run early loses a new record. The README documents this, so it is not listed as a bug. Vova wants to change it (23 December 2026). Location: `level.py`, `level_loop`. Effort: S.
+- **Done when** a new record survives the Lobby button, the Exit button and closing the window, and the README's "When it saves" line says so.
 
 ## Code quality
 
@@ -141,3 +134,5 @@ The save location in the README is correct.
 - **I2**, the debug overlay (PR #5, 23 December 2026). F3 shows live movement stats. While it is showing, P spawns a slow-down potion and C adds 10 coins' worth of speed without changing the score.
 - **Q6**, named movement numbers (PR #6, 23 December 2026). `Coin` and `ReduceSpeedPotion` own the strength of their effects, and `Character` owns its starting values and limits. Thrust and max speed gains can now be tuned separately. Speeds in play are unchanged.
 - **B3**, items passing through the tower (23 December 2026). The tower missed 12% of bomb overlaps and 16% of coin overlaps; now it misses none. The collision grid's cells are sized from the character's longest side, so future skins of any size work too. Checked with 20,000 random positions for each character and item, and played by Vova. The `SpatialHash` docstrings and the README's collision section now match the code.
+- **B8**, the hidden quit spot (23 December 2026). After a game over, the lobby kept the run's Lobby and Exit buttons, invisible but clickable. Now only the lobby's own four buttons respond. Checked with a headless script over two runs in a row, and played by Vova.
+- **B7**, the high score display (23 December 2026). "High" started at 0 and copied the score. It is now "Best", which starts at the saved record and climbs once the player passes it. Checked with a headless script below, at and above the record, and on the following run.
