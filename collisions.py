@@ -17,8 +17,8 @@ class SpatialHash:
 
     def insert(self, sprite):
         """
-        Hash each sprite by its top-left corner into one cell.
-        For many small sprites, this is sufficient and O(1).
+        Add a sprite to every cell its rect overlaps.
+        A sprite on a cell boundary is stored in several cells.
         """
         x0, y0 = self._key(sprite.rect.left,  sprite.rect.top)
         x1, y1 = self._key(sprite.rect.right, sprite.rect.bottom)
@@ -28,8 +28,11 @@ class SpatialHash:
 
     def query(self, rect):
         """
-        Return all sprites whose top-left corner lies under any
-        of the four corners of the query rect.
+        Return the sprites stored in the cells under the rect's four corners.
+
+        These are candidates only, so the caller must still test for overlap.
+        The rect must be no wider or taller than cell_size. Otherwise the
+        cells between its corners are skipped and collisions are missed.
         """
         corners = [
             (rect.left,   rect.top),
@@ -44,11 +47,13 @@ class SpatialHash:
                 found.add(spr)
         return found
 
-# Create a global grid; pick cell_size ~ sprite size (e.g. 64 or 128)
+# Shared grid. check_collisions() resizes the cells to fit the character
+# every frame, so this starting value is only a placeholder.
 _grid = SpatialHash(cell_size=128)
 
 def check_collisions(character):
     # 1) Rebuild spatial hash of all game sprites
+    _grid.cell_size = max(character.rect.w, character.rect.h)
     _grid.clear()
     for spr in settings.OBSTACLES:
         _grid.insert(spr)
