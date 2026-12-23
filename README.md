@@ -94,8 +94,8 @@ stateDiagram-v2
   - Releasing the keys applies exponential damping, and velocity is zeroed at the screen edges.
   - All movement is scaled by delta time, so it's frame-rate independent.
 - **Collision detection:**
-  - Every frame, items are bucketed into 128 px spatial-hash cells, inserted into every cell they overlap, so nothing is missed at cell corners.
-  - Only items near the player's corners get an exact rectangle test.
+  - Every frame, items are added to every spatial-hash cell they overlap. Cells are as large as the character's longest side, so checking the cells under its four corners covers its whole body, whatever the skin's size.
+  - Only items in those cells get an exact rectangle test.
 - **Spawning:** random placement retries up to 20 times to avoid overlapping existing sprites, with a fallback position if the screen is crowded.
 - **Reward grace frame:** potions dropped by the chest can't be collected in the same frame they appear.
 - **Cached HUD text:** text is only re-rendered when a value changes.
