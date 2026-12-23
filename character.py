@@ -43,17 +43,14 @@ class Character(pygame.sprite.Sprite):
         """Call each frame with dt = seconds since last frame."""
         # 1) Read and normalize input direction
         keys = pygame.key.get_pressed()
-        iv = pygame.math.Vector2(
-            # right: D or →  
-            keys[pygame.K_d] or keys[pygame.K_RIGHT] ,  
-            # down: S or ↓  
-            keys[pygame.K_s] or keys[pygame.K_DOWN] ,  
+        input_dir = pygame.Vector2(
+            (keys[pygame.K_d] or keys[pygame.K_RIGHT]) - (keys[pygame.K_a] or keys[pygame.K_LEFT]),
+            (keys[pygame.K_s] or keys[pygame.K_DOWN]) - (keys[pygame.K_w] or keys[pygame.K_UP]),
         )
-        iv.x -= keys[pygame.K_a] or keys[pygame.K_LEFT]  # left: A or ←
-        iv.y -= keys[pygame.K_w] or keys[pygame.K_UP]    # up: W or ↑
+
         
-        if iv.length_squared():
-            iv.normalize_ip()
+        if input_dir.length_squared():
+            input_dir.normalize_ip()
 
             # 2) Compute desired speed:
             #    - Start at base_speed
@@ -63,7 +60,7 @@ class Character(pygame.sprite.Sprite):
             speed = min(self.max_speed, speed + self.thrust * dt)
 
             # 3) Snap velocity to exactly that speed along input direction
-            self.vel = iv * speed
+            self.vel = input_dir * speed
         else:
             # 4) No input → exponential damping
             factor = max(0.0, 1.0 - self.damping * dt)
