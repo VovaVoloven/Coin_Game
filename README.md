@@ -15,7 +15,7 @@ Pick a character in the lobby, then collect as many coins as you can before your
 | Health potion | +1 health, up to your maximum |
 | Chest | Appears when you complete the objective (collect 10 coins); opening it scatters its rewards around it |
 | Max-health potion (from chest) | +1 maximum health and a full heal |
-| Slow-down potion (from chest) | Takes back a large chunk of the speed you've built up |
+| Slow-down potion (from chest) | Cuts your speed and acceleration by 40%, but never below a playable minimum |
 
 When health reaches zero, the game-over screen shows your final and best scores, then returns you to the lobby.
 
@@ -27,6 +27,8 @@ When health reaches zero, the game-over screen shows your final and best scores,
 | Change character (lobby) | Click the left / right buttons |
 | Start (lobby) | Click Start |
 | Back to lobby / quit (in game) | Buttons in the top-right corner |
+| Show or hide movement stats (in game) | F3 |
+| Spawn a slow-down potion / add 10 coins' worth of speed (stats showing) | P / C |
 
 ## Running it
 
