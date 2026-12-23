@@ -1,7 +1,15 @@
 import pygame
 import settings
+from typing import Final
+
 
 class Character(pygame.sprite.Sprite):
+
+    START_MAX_SPEED : Final = 800.0
+    MIN_SPEED       : Final = 400.0
+    START_THRUST    : Final = 200.0
+    DAMPING         : Final = 6.0
+    
     def __init__(self):
         super().__init__()
         skin_path = settings.SKINS[settings.selected_skin]
@@ -16,42 +24,37 @@ class Character(pygame.sprite.Sprite):
         self.rect.topleft = (round(self.pos.x), round(self.pos.y))
 
         # Movement & physics parameters
-        self.max_speed   = 800.0                       # px/sec high cap
-        self.min_speed   = 400.0                       # px/sec low cap
+        self.max_speed   = self.START_MAX_SPEED        # px/sec high cap
+        self.min_speed   = self.MIN_SPEED              # px/sec low cap
+        self.base_speed  = self.MIN_SPEED              # px/sec minimum when input begins
+        self.thrust      = self.START_THRUST           # px/sec² base acceleration
         self.vel         = pygame.math.Vector2(0, 0)   # current velocity (px/sec)
-        self.base_speed  = self.min_speed              # px/sec minimum when input begins
-        self.thrust      = 200.0                       # px/sec² base acceleration
-        self.thrust_gain = 50.0                        # px/sec² added per coin
-        self.damping     = 6.0                         # per second (exponential braking)
+        self.damping     = self.DAMPING                # per second (exponential braking)
 
 
         # Movement bounds
         self.max_x = w - self.rect.width
         self.max_y = h - self.rect.height
 
-    def add_speed(self, delta):
+    def add_speed(self, base_speed_gain, max_speed_gain, thrust_gain):
         """Called on coin pickup: permanently improve speed and acceleration."""
         # 1) Raise your base take‑off speed so you see an instant jump
-        base_gain = 20.0
-        self.base_speed = max(self.min_speed, min(self.base_speed + delta * base_gain, self.max_speed))
-
-        # 2) Raise your thrust so future acceleration is quicker
-        self.thrust += delta*self.thrust_gain
-
-        # 3) Raise your max_speed so you can go faster overall
-        self.max_speed = max(self.min_speed, self.max_speed+delta*self.thrust_gain)
+        self.base_speed = max(self.min_speed, min(self.base_speed + base_speed_gain, self.max_speed))
+        # 2) Raise your max_speed so you can go faster overall
+        self.max_speed = max(self.min_speed, self.max_speed + max_speed_gain)
+        # 3) Raise your thrust so future acceleration is quicker
+        self.thrust += thrust_gain
         
-    def multiply_speed(self, frac):
+    def multiply_speed(self, base_speed_mul, max_speed_mul, thrust_mul):
         """
-        Scale base speed, thrust and max speed by frac (0.6 removes 40%).
-        Neither speed can fall below min_speed.
+        Scale base speed, max speed and thrust by their own multipliers.
+        A multiplier of 0.6 removes 40%. Neither speed can fall below
+        min_speed.
         """
+        self.base_speed = max(self.min_speed, min(base_speed_mul*self.base_speed, self.max_speed))
+        self.max_speed = max(self.min_speed, max_speed_mul*self.max_speed)
+        self.thrust = thrust_mul*self.thrust
         
-        self.base_speed = max(self.min_speed, min(frac*self.base_speed, self.max_speed))
-        
-        self.thrust = frac*self.thrust
-        
-        self.max_speed = max(self.min_speed, frac*self.max_speed)
 
     def update(self, dt):
         """Call each frame with dt = seconds since last frame."""
