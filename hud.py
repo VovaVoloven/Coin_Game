@@ -6,29 +6,33 @@ class HUD:
     def __init__(self):
         self.font = SysFont('Arial', 24)
         self._last = {
-            'points':None,
-            'high':None,
-            'health':None,
-            'current_speed':None,
-            'base_speed':None,
-            'thrust':None,
-            'max_speed':None
+            'points'        : None,
+            'best'          : None,
+            'health'        : None,
+            'current_speed' : None,
+            'base_speed'    : None,
+            'thrust'        : None,
+            'max_speed'     : None
             }
         self._surf = {}
 
     def draw(self, screen, debug=False, player=None):
+        # Initialise the Best score at the start# Best is the saved record, or this run's peak once it passes it.
+        best = max(settings.high_score, settings.session_high)
+            
         # Points
         if settings.points != self._last['points']:
             self._surf['points'] = self.font.render(
                 f"Score: {settings.points}", True, (255,255,255)
             )
             self._last['points'] = settings.points
-        # High score
-        if settings.session_high != self._last['high']:
-            self._surf['high'] = self.font.render(
-                f"High:  {settings.session_high}", True, (255,255, 0)
+            
+        if best != self._last['best']:
+            self._surf['best'] = self.font.render(
+                f"Best: {best}", True, (251, 84, 43)
             )
-            self._last['high'] = settings.session_high
+            self._last['best'] = best
+            
         # Health
         if settings.health != self._last['health']:
             self._surf['health'] = self.font.render(
@@ -66,5 +70,5 @@ class HUD:
             screen.blit(self._surf['max_speed'], (10, 220))
 
         screen.blit(self._surf['points'], (10,10))
-        screen.blit(self._surf['high'],   (10,40))
+        screen.blit(self._surf['best'],   (10,40))
         screen.blit(self._surf['health'], (10,70))
