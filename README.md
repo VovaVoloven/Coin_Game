@@ -53,7 +53,7 @@ This produces `dist/CoinGame.exe`: a single file with all assets bundled and no 
 ## Save data
 
 - **Location:** the high score is stored as JSON in `~/.coin_game/save_data.json` (on Windows, `C:\Users\<you>\.coin_game\`).
-- **When it saves:** only when a run ends in game over. Quitting mid-run doesn't save.
+- **When it saves:** when a run ends with a new record, whether by game over, the Lobby or Exit button, or closing the window.
 - **Old saves:** a `save_data.json` next to the game from older versions is still read.
 - **Damaged file:** a missing or corrupt save falls back to defaults with a warning instead of crashing.
 

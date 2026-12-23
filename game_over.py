@@ -1,10 +1,9 @@
 import pygame
 from pygame.font import SysFont
 import settings
-from settings import save_high_score
 
 def show_game_over(screen):
-    save_high_score()
+    best = max(settings.session_high, settings.high_score)
 
     w, h = settings.WINDOW_DIMENSIONS
     screen.fill((0,0,0))
@@ -15,7 +14,7 @@ def show_game_over(screen):
     lines = [
         ("GAME OVER", font_big,    (255,  0,  0)),
         (f"Final: {settings.points}", font_sm,    (255,255,255)),
-        (f"Best:  {settings.high_score}", font_sm,  (255,255, 0)),
+        (f"Best:  {best}", font_sm,  (255,255, 0)),
     ]
 
     y = h//2 - 80

@@ -13,6 +13,7 @@ def main():
 
     while True:
         next_state = sm.run()
+        settings.save_high_score()
         if next_state == settings.STATE_QUIT:
             break
         sm.transition(next_state)

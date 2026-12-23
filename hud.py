@@ -17,7 +17,7 @@ class HUD:
         self._surf = {}
 
     def draw(self, screen, debug=False, player=None):
-        # Initialise the Best score at the start# Best is the saved record, or this run's peak once it passes it.
+        # Best is the saved record, or this run's peak once it passes it.
         best = max(settings.high_score, settings.session_high)
             
         # Points
