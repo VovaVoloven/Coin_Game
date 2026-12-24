@@ -106,6 +106,8 @@ stateDiagram-v2
 
 ## Development notes
 
+Bugs and plans are tracked in [GitHub Issues](https://github.com/VovaVoloven/Coin_Game/issues).
+
 The repo's Claude Code settings deny AI edits to the Python source files and ask before running PyInstaller, so any AI assistance stays advisory.
 
 ## Art
