@@ -12,11 +12,6 @@ class Objective:
             self.completed = True
             self.on_complete_fn()
 
-    def render(self, font):
-        color = (170,255,170) if self.completed else (255,255,255)
-        text  = "Objective Completed!" if self.completed else self.description
-        return font.render(text, True, color)
-
 def make_collect_objective(target_count, reward_fn=None):
     def check_fn():
         import settings
@@ -55,7 +50,8 @@ class ObjectiveManager:
             cls._objectives[cls._current].update()
 
     @classmethod
-    def draw_current(cls, screen, font, position):
+    def get_current_objective(cls) -> Objective | None:
         if cls._current < len(cls._objectives):
-            surf = cls._objectives[cls._current].render(font)
-            screen.blit(surf, position)
+            return cls._objectives[cls._current]
+        else:
+            return None

@@ -1,8 +1,7 @@
-import sys
 import pygame
-from pygame.locals import QUIT, MOUSEBUTTONDOWN, K_w, K_s, K_a, K_d
+from pygame.locals import QUIT, MOUSEBUTTONDOWN
 import settings
-from game_elements import Coin, Bomb, HealthPotion, ReduceSpeedPotion, Chest, Button
+from game_elements import Coin, Bomb, ReduceSpeedPotion, Button
 from character import Character
 from collisions import check_collisions
 from game_over import show_game_over
@@ -100,6 +99,4 @@ def level_loop():
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
         hud.draw(screen, is_debug_on, player)
-        # Draw current objective
-        ObjectiveManager.draw_current(screen, hud.font, position=(10, 100))
         pygame.display.flip()
