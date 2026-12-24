@@ -10,11 +10,23 @@ class Character(pygame.sprite.Sprite):
     START_THRUST    : Final = 200.0
     DAMPING         : Final = 6.0
     
+    DRAIN_WHEN_FULL  : Final = 3
+    DRAIN_WHEN_EMPTY : Final = 9
+    START_SUGAR_RUSH  : Final = 50
+    
+    MAX_SUGAR_RUSH   : Final = 100
+    MIN_SUGAR_RUSH   : Final = 0
+    
     def __init__(self):
         super().__init__()
         skin_path = settings.SKINS[settings.selected_skin]
         self.image = pygame.image.load(skin_path).convert_alpha()
         self.rect  = self.image.get_rect()
+        
+        self.sugar_rush = self.START_SUGAR_RUSH
+        
+        self.drain_rate = self.DRAIN_WHEN_FULL
+        
         w, h = settings.WINDOW_DIMENSIONS
 
         self.pos = pygame.math.Vector2(
@@ -45,6 +57,10 @@ class Character(pygame.sprite.Sprite):
         # 3) Raise your thrust so future acceleration is quicker
         self.thrust += thrust_gain
         
+    def change_sugar_rush(self, delta):
+        """Add delta to the sugar rush, within its limits. Use a negative delta to lower it."""
+        self.sugar_rush = max(self.MIN_SUGAR_RUSH, min(self.MAX_SUGAR_RUSH, self.sugar_rush + delta))
+        
     def multiply_speed(self, base_speed_mul, max_speed_mul, thrust_mul):
         """
         Scale base speed, max speed and thrust by their own multipliers.
@@ -58,6 +74,11 @@ class Character(pygame.sprite.Sprite):
 
     def update(self, dt):
         """Call each frame with dt = seconds since last frame."""
+        drain_slope = (self.DRAIN_WHEN_FULL - self.DRAIN_WHEN_EMPTY)/self.MAX_SUGAR_RUSH
+        self.drain_rate = self.DRAIN_WHEN_EMPTY + drain_slope * self.sugar_rush
+        drain = self.drain_rate*dt
+        self.change_sugar_rush(-drain)
+        
         # 1) Read and normalize input direction
         keys = pygame.key.get_pressed()
         input_dir = pygame.Vector2(

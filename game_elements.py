@@ -88,16 +88,18 @@ class Coin(Obstacle):
     BASE_SPEED_GAIN : Final = 20
     MAX_SPEED_GAIN  : Final = 50
     THRUST_GAIN     : Final = 50
+    SUGAR_RUSH_GAIN : Final = 10
     
     def __init__(self, position=None):
         super().__init__(position)
         
     def on_collision(self, character):
         settings.change_points(1)
+        character.change_sugar_rush(self.SUGAR_RUSH_GAIN)
 
         character.add_speed(
             base_speed_gain = self.BASE_SPEED_GAIN,
-            max_speed_gain = self.MAX_SPEED_GAIN,
+            max_speed_gain  = self.MAX_SPEED_GAIN,
             thrust_gain     = self.THRUST_GAIN
         )
         # Respawn another coin
