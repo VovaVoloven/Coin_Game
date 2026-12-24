@@ -12,7 +12,9 @@ class HUD:
             'current_speed' : None,
             'base_speed'    : None,
             'thrust'        : None,
-            'max_speed'     : None
+            'max_speed'     : None,
+            'sugar_rush'    : None,
+            'drain_rate'   : None
             }
         self._surf = {}
 
@@ -64,10 +66,24 @@ class HUD:
                 )
                 self._last['max_speed'] = player.max_speed
             
+            if player.sugar_rush != self._last['sugar_rush']:
+                self._surf['sugar_rush'] = self.font.render(
+                    f"Sugar Rush:{player.sugar_rush:.1f}", True, (204, 204, 204)
+                )
+                self._last['sugar_rush'] = player.sugar_rush
+                
+            if player.drain_rate != self._last['drain_rate']:
+                self._surf['drain_rate'] = self.font.render(
+                    f"Drain Level:{player.drain_rate:.1f}", True, (204, 204, 204)
+                )
+                self._last['drain_rate'] = player.drain_rate
+            
             screen.blit(self._surf['current_speed'], (10, 130))
             screen.blit(self._surf['thrust'], (10, 160))
             screen.blit(self._surf['base_speed'], (10, 190))
             screen.blit(self._surf['max_speed'], (10, 220))
+            screen.blit(self._surf['sugar_rush'], (10, 250))
+            screen.blit(self._surf['drain_rate'], (10, 280))
 
         screen.blit(self._surf['points'], (10,10))
         screen.blit(self._surf['best'],   (10,40))
