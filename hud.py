@@ -45,9 +45,8 @@ class HUD:
         
         rows.extend([
             Row("current_speed", f"Current Speed:{current_speed:.1f}",   (204, 204, 204), debug=True),
-            Row("thrust",        f"Thrust:{player.thrust:.1f}",          (204, 204, 204), debug=True),
-            Row("base_speed",    f"Base Speed:{player.base_speed:.1f}",  (204, 204, 204), debug=True),
-            Row("max_speed",     f"Max Speed:{player.max_speed:.1f}",    (204, 204, 204), debug=True),
+            Row("speed",         f"Speed:{player.speed:.1f}",            (204, 204, 204), debug=True),
+            Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",    (204, 204, 204), debug=True),
             Row("sugar_rush",    f"Sugar Rush:{player.sugar_rush:.1f}",  (204, 204, 204), debug=True),
             Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",  (204, 204, 204), debug=True)
             ]

@@ -10,12 +10,12 @@ Pick a character in the lobby, then collect as many coins as you can before your
 
 | Item | Effect |
 |---|---|
-| Coin | +1 point; permanently raises your speed and acceleration; a new coin appears |
+| Coin | +1 point; raises your sugar rush by 10, which makes you faster; a new coin appears |
 | Bomb | −1 health; a new bomb and a health potion appear |
 | Health potion | +1 health, up to your maximum |
 | Chest | Appears when you complete the objective (collect 10 coins); opening it scatters its rewards around it |
 | Max-health potion (from chest) | +1 maximum health and a full heal |
-| Slow-down potion (from chest) | Cuts your speed and acceleration by 40%, but never below a playable minimum |
+| Slow-down potion (from chest) | Lowers your sugar rush by 30, which slows you down |
 
 When health reaches zero, the game-over screen shows your final and best scores, then returns you to the lobby.
 
@@ -28,7 +28,7 @@ When health reaches zero, the game-over screen shows your final and best scores,
 | Start (lobby) | Click Start |
 | Back to lobby / quit (in game) | Buttons in the top-right corner |
 | Show or hide movement stats (in game) | F3 |
-| Spawn a slow-down potion / add 10 coins' worth of speed (stats showing) | P / C |
+| Spawn a slow-down potion / add 10 to the sugar rush (stats showing) | P / C |
 
 ## Running it
 
