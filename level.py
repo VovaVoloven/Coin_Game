@@ -55,11 +55,8 @@ def level_loop():
                     
                 if ev.key == pygame.K_c and is_debug_on:
                     amount = 10
-                    player.add_speed(
-                        base_speed_gain = amount*Coin.BASE_SPEED_GAIN,
-                        max_speed_gain = amount*Coin.MAX_SPEED_GAIN,
-                        thrust_gain     = amount*Coin.THRUST_GAIN
-                    )
+                    player.change_sugar_rush(amount)
+
 
             if ev.type == MOUSEBUTTONDOWN:
                 for btn in settings.BUTTONS:

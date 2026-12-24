@@ -85,9 +85,6 @@ class Coin(Obstacle):
     
     TARGET_GROUP    : Final = lambda: settings.COINS
     ICON_KEY        : Final = 'coin'
-    BASE_SPEED_GAIN : Final = 20
-    MAX_SPEED_GAIN  : Final = 50
-    THRUST_GAIN     : Final = 50
     SUGAR_RUSH_GAIN : Final = 10
     
     def __init__(self, position=None):
@@ -96,12 +93,6 @@ class Coin(Obstacle):
     def on_collision(self, character):
         settings.change_points(1)
         character.change_sugar_rush(self.SUGAR_RUSH_GAIN)
-
-        character.add_speed(
-            base_speed_gain = self.BASE_SPEED_GAIN,
-            max_speed_gain  = self.MAX_SPEED_GAIN,
-            thrust_gain     = self.THRUST_GAIN
-        )
         # Respawn another coin
         Coin.spawn(settings.GAME_SPRITES, settings.COINS)
 
@@ -141,21 +132,15 @@ class MaxHealthPotion(RewardMixin, Obstacle):
         
 class ReduceSpeedPotion(RewardMixin, Obstacle):
     
-    TARGET_GROUP   : Final = lambda: settings.REDUCE_SPEED_POTIONS
-    ICON_KEY       : Final = 'reduce_speed_potion'
-    BASE_SPEED_MUL : Final = 0.6
-    MAX_SPEED_MUL  : Final = 0.6
-    THRUST_MUL     : Final = 0.6
+    TARGET_GROUP : Final = lambda: settings.REDUCE_SPEED_POTIONS
+    ICON_KEY     : Final = 'reduce_speed_potion'
+    SUGAR_RUSH_DROP = 30
     
     def __init__(self, position=None):
         super().__init__(position)
     
     def on_collision(self, character):
-        character.multiply_speed(
-            base_speed_mul = self.BASE_SPEED_MUL,
-            max_speed_mul  = self.MAX_SPEED_MUL,
-            thrust_mul     = self.THRUST_MUL
-        )
+        character.change_sugar_rush(-self.SUGAR_RUSH_DROP)
 
 class Chest(Obstacle):
     ICON_KEY = 'chest'
