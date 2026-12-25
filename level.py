@@ -89,7 +89,10 @@ def level_loop():
             settings.change_state(settings.STATE_LOBBY)
             return settings.STATE_LOBBY
         
-        # Update objectives
+        # Updates
+        for sugar in settings.SUGARS:
+            sugar.update_image(player.in_super_rush)
+
         ObjectiveManager.update_all()
 
         # --- Drawing ---

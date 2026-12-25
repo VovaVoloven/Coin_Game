@@ -1,8 +1,8 @@
-from typing import Final
+from pygame.sprite import Group
+from character import Character
 import pygame
 import random
 import settings
-import math
 
 
 class Obstacle(pygame.sprite.Sprite):
@@ -84,14 +84,33 @@ class RewardMixin:
 class Sugar(Obstacle):
     
     TARGET_GROUP = lambda: settings.SUGARS
-    ICON_KEY:        str   = "sugar"
-    SUGAR_RUSH_GAIN: float = 10.0
+    ICON_KEY:         str   = "sugar"
+    CRYSTAL_ICON_KEY: str   = "crystal_sugar"
+    SUGAR_RUSH_GAIN:  float = 10.0
+    CRYSTAL_VALUE:    int   = 5
+    VALUE:            int   = 1
     
     def __init__(self, position=None):
         super().__init__(position)
         
-    def on_collision(self, character):
-        settings.change_points(1)
+        crystal_icon_path = settings.ICONS[self.CRYSTAL_ICON_KEY]
+        
+        self.sugar_image   = self.image
+        self.crystal_image = pygame.image.load(crystal_icon_path).convert_alpha()
+        
+    def update_image(self, in_super_rush: bool) -> None:
+        """Show the crystal picture during a super rush, and the normal one otherwise."""
+        if in_super_rush:
+            self.image = self.crystal_image
+        else:
+            self.image = self.sugar_image
+        
+    def on_collision(self, character: Character) -> None:
+        if (character.in_super_rush):
+            settings.change_points(self.CRYSTAL_VALUE)
+        else:
+            settings.change_points(self.VALUE)
+            
         character.change_sugar_rush(self.SUGAR_RUSH_GAIN)
         # Respawn another sugar
         Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
@@ -111,8 +130,8 @@ class Bomb(Obstacle):
 
 class HealthPotion(RewardMixin, Obstacle):
     
-    ICON_KEY: str   = "health_potion"
-    HEALTH_GAIN:     float = 35.0
+    ICON_KEY:     str   = "health_potion"
+    HEALTH_GAIN:  float = 35.0
     TARGET_GROUP = lambda: settings.HEALTH_POTIONS
     
     def __init__(self, position=None):
@@ -136,9 +155,9 @@ class MaxHealthPotion(RewardMixin, Obstacle):
         
 class ReduceSpeedPotion(RewardMixin, Obstacle):
     
-    TARGET_GROUP : Final = lambda: settings.REDUCE_SPEED_POTIONS
-    ICON_KEY     : Final = 'reduce_speed_potion'
-    SUGAR_RUSH_DROP = 30
+    TARGET_GROUP = lambda: settings.REDUCE_SPEED_POTIONS
+    ICON_KEY:        str   = "reduce_speed_potion"
+    SUGAR_RUSH_DROP: int   = 30
     
     def __init__(self, position=None):
         super().__init__(position)
