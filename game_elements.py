@@ -97,19 +97,22 @@ class Coin(Obstacle):
         Coin.spawn(settings.GAME_SPRITES, settings.COINS)
 
 class Bomb(Obstacle):
-    ICON_KEY = 'bomb'
+    ICON_KEY: str   = "bomb"
+    DAMAGE:   float = 35.0
     
     def __init__(self, position=None):
         super().__init__(position)
         self.group = settings.BOMBS
     
     def on_collision(self, character):
-        character.change_health(-1)
+        character.change_health(-self.DAMAGE)
         Bomb.spawn(settings.GAME_SPRITES, settings.BOMBS)
         HealthPotion.spawn(settings.GAME_SPRITES, settings.HEALTH_POTIONS)
 
 class HealthPotion(RewardMixin, Obstacle):
-    ICON_KEY = 'health_potion'
+    
+    ICON_KEY: str   = "health_potion"
+    HEALTH_GAIN:     float = 35.0
     TARGET_GROUP = lambda: settings.HEALTH_POTIONS
     
     def __init__(self, position=None):
@@ -117,17 +120,18 @@ class HealthPotion(RewardMixin, Obstacle):
     
     def on_collision(self, character):
         if character.health < character.max_health:
-            character.change_health(1)
+            character.change_health(self.HEALTH_GAIN)
         
 class MaxHealthPotion(RewardMixin, Obstacle):
-    ICON_KEY = 'max_health_potion'
+    ICON_KEY:        str   = "max_health_potion"
+    MAX_HEALTH_GAIN: int   = 35
     TARGET_GROUP = lambda: settings.MAX_HEALTH_POTIONS
     
     def __init__(self, position=None):
         super().__init__(position)
     
     def on_collision(self, character):
-        character.change_max_health(1)
+        character.change_max_health(self.MAX_HEALTH_GAIN)
         character.change_health(character.max_health - character.health)
         
 class ReduceSpeedPotion(RewardMixin, Obstacle):

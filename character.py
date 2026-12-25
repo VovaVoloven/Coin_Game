@@ -3,26 +3,26 @@ import settings
 
 class Character(pygame.sprite.Sprite):
     
-    START_HEALTH: int = 3
-    MIN_HEALTH: int = 0
+    START_HEALTH:        int   = 100
+    MIN_HEALTH:          int   = 0
 
-    MAX_SPEED:         float = 1400.0
-    MIN_SPEED:         float = 400.0
-    ACCELERATION:      float = 6000.0
-    DAMPING:           float = 15.0
+    MAX_SPEED:           float = 1400.0
+    MIN_SPEED:           float = 400.0
+    ACCELERATION:        float = 6000.0
+    DAMPING:             float = 15.0
     
     DRAIN_FACTOR_STILL:  float = 0.25
     DRAIN_FACTOR_MOVING: float = 1.0
-    DRAIN_WHEN_FULL:   int   = 3
-    DRAIN_WHEN_EMPTY:  int   = 9
-    START_SUGAR_RUSH:  int   = 50
+    DRAIN_WHEN_FULL:     int   = 3
+    DRAIN_WHEN_EMPTY:    int   = 9
+    START_SUGAR_RUSH:    int   = 50
     
-    MAX_SUGAR_RUSH:    int   = 100
-    MIN_SUGAR_RUSH:    int   = 0
+    MAX_SUGAR_RUSH:      int   = 100
+    MIN_SUGAR_RUSH:      int   = 0
     
-    DAMAGE_INTERVAL:   float = 1.0
-    OVERDOSE_LEVEL:    int   = 95
-    WITHDRAWAL_LEVEL:  int   = 0
+    DANGER_DAMAGE_RATE:  float = 20.0
+    OVERDOSE_LEVEL:      int   = 95
+    WITHDRAWAL_LEVEL:    int   = 0
     
     
     def __init__(self):
@@ -36,8 +36,6 @@ class Character(pygame.sprite.Sprite):
         
         self.sugar_rush = self.START_SUGAR_RUSH
         self.drain_rate = self.DRAIN_WHEN_FULL
-        
-        self.time_in_danger = 0.0
         
         w, h = settings.WINDOW_DIMENSIONS
 
@@ -62,7 +60,7 @@ class Character(pygame.sprite.Sprite):
         speed = max(self.MIN_SPEED, min(self.MAX_SPEED, self.MIN_SPEED + speed_slope*self.sugar_rush))
         return speed
     
-    def change_health(self, delta: int) -> None:
+    def change_health(self, delta: float) -> None:
         """Add delta to the health, within its limits. Use a negative delta for damage."""
         self.health = max(self.MIN_HEALTH, min(self.max_health, self.health + delta))
         
@@ -75,13 +73,9 @@ class Character(pygame.sprite.Sprite):
         self.sugar_rush = max(self.MIN_SUGAR_RUSH, min(self.MAX_SUGAR_RUSH, self.sugar_rush + delta))
         
     def update_danger(self, dt: float) -> None:
+        """Lower the health while the sugar rush is in a danger zone."""
         if self.sugar_rush == self.WITHDRAWAL_LEVEL or self.sugar_rush >= self.OVERDOSE_LEVEL:
-            self.time_in_danger += dt
-            if self.time_in_danger >= self.DAMAGE_INTERVAL:
-                self.time_in_danger -= self.DAMAGE_INTERVAL
-                self.change_health(-1)
-        else:
-            self.time_in_danger = 0.0
+            self.change_health(-self.DANGER_DAMAGE_RATE*dt)
 
     def update(self, dt: float) -> None:
         """Call each frame with dt = seconds since last frame."""

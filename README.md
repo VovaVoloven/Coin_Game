@@ -6,20 +6,20 @@ Solo personal project, built from scratch in April–May 2025 (original commits 
 
 ## Gameplay
 
-Pick a character in the lobby, then collect as many coins as you can before your health runs out. You start with 3 health, 5 coins and 3 bombs on screen.
+Pick a character in the lobby, then collect as many coins as you can before your health runs out. You start with 100 health, 5 coins and 3 bombs on screen.
 
 | Item | Effect |
 |---|---|
 | Coin | +1 point; raises your sugar rush by 10, which makes you faster; a new coin appears |
-| Bomb | −1 health; a new bomb and a health potion appear |
-| Health potion | +1 health, up to your maximum |
-| Chest | Appears when you complete the objective (collect 10 coins); opening it scatters its rewards around it |
-| Max-health potion (from chest) | +1 maximum health and a full heal |
+| Bomb | −35 health; a new bomb and a health potion appear |
+| Health potion | +35 health, up to your maximum |
+| Max-health potion (from chest) | +35 maximum health and a full heal |
 | Slow-down potion (from chest) | Lowers your sugar rush by 30, which slows you down |
+| Chest | Appears when you complete the objective (collect 10 coins); opening it scatters its rewards around it |
 
 When health reaches zero, the game-over screen shows your final and best scores, then returns you to the lobby.
 
-Your sugar rush drains over time, and faster while you move. At 0, and from 95 up, you lose 1 health per second.
+Your sugar rush drains over time, and faster while you move. At 0, and from 95 up, you lose 20 health per second.
 
 ## Controls
 

@@ -4,6 +4,7 @@ from typing import NamedTuple
 from character import Character
 from objective import ObjectiveManager
 import settings
+import math
 
 class Row(NamedTuple):
     key:      str
@@ -19,7 +20,7 @@ class HUD:
 
     def draw(self, screen: Surface, debug: bool, player: Character) -> None:
         """
-        Draw the score, best and health, plus the debug lines if debug is on.
+        Draw the score, best, health and sugar rush, plus the debug lines if debug is on.
 
         The rows are rebuilt every frame so their values are live. A row is
         only rendered again when its text changes.
@@ -31,9 +32,10 @@ class HUD:
         
         
         rows = [
-            Row("points",        f"Score: {settings.points}",            (255, 255, 255)),
-            Row("best",          f"Best: {best}",                        (251,  84,  43)),
-            Row("health",        f"Health:{player.health}",            (255,   0,   0)),
+            Row("points",     f"Score: {settings.points}",                                   (255, 255, 255)),
+            Row("best",       f"Best: {best}",                                               (251,  84,  43)),
+            Row("health",     f"Health:{math.ceil(player.health)}/{player.max_health}",                 (255,   0,   0)),
+            Row("sugar_rush", f"Sugar Rush:{player.sugar_rush:.1f}/{player.MAX_SUGAR_RUSH}", (204, 204, 204)),
         ]
         
         
@@ -47,7 +49,6 @@ class HUD:
             Row("current_speed", f"Current Speed:{current_speed:.1f}",   (204, 204, 204), debug=True),
             Row("speed",         f"Speed:{player.speed:.1f}",            (204, 204, 204), debug=True),
             Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",    (204, 204, 204), debug=True),
-            Row("sugar_rush",    f"Sugar Rush:{player.sugar_rush:.1f}",  (204, 204, 204), debug=True),
             Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",  (204, 204, 204), debug=True)
             ]
         )
