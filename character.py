@@ -3,26 +3,30 @@ import settings
 
 class Character(pygame.sprite.Sprite):
     
-    START_HEALTH:        int   = 100
-    MIN_HEALTH:          int   = 0
+    START_HEALTH:            int   = 100
+    MIN_HEALTH:              int   = 0
 
-    MAX_SPEED:           float = 1400.0
-    MIN_SPEED:           float = 400.0
-    ACCELERATION:        float = 6000.0
-    DAMPING:             float = 15.0
+    MAX_SPEED:               float = 1400.0
+    MIN_SPEED:               float = 400.0
+    ACCELERATION:            float = 6000.0
+    DAMPING:                 float = 15.0
     
-    DRAIN_FACTOR_STILL:  float = 0.25
-    DRAIN_FACTOR_MOVING: float = 1.0
-    DRAIN_WHEN_FULL:     int   = 3
-    DRAIN_WHEN_EMPTY:    int   = 9
-    START_SUGAR_RUSH:    int   = 50
+    DRAIN_FACTOR_STILL:      float = 0.25
+    DRAIN_FACTOR_MOVING:     float = 1.0
+    DRAIN_WHEN_FULL:         int   = 3
+    DRAIN_WHEN_EMPTY:        int   = 9
+    START_SUGAR_RUSH:        int   = 50
     
-    MAX_SUGAR_RUSH:      int   = 100
-    MIN_SUGAR_RUSH:      int   = 0
+    MAX_SUGAR_RUSH:          int   = 100
+    MIN_SUGAR_RUSH:          int   = 0
     
-    DANGER_DAMAGE_RATE:  float = 20.0
-    OVERDOSE_LEVEL:      int   = 95
-    WITHDRAWAL_LEVEL:    int   = 0
+    SUPER_RUSH_LEVEL:        int   = 75
+    SUPER_RUSH_EXIT_LEVEL:   int   = 65
+    SUPER_RUSH_COOLDOWN:     float = 10.0
+    
+    DANGER_DAMAGE_RATE:      float = 20.0
+    OVERDOSE_LEVEL:          int   = 95
+    WITHDRAWAL_LEVEL:        int   = 0
     
     
     def __init__(self):
@@ -36,6 +40,9 @@ class Character(pygame.sprite.Sprite):
         
         self.sugar_rush = self.START_SUGAR_RUSH
         self.drain_rate = self.DRAIN_WHEN_FULL
+        
+        self.cooldown_left = 0
+        self.in_super_rush = False
         
         w, h = settings.WINDOW_DIMENSIONS
 
@@ -60,6 +67,14 @@ class Character(pygame.sprite.Sprite):
         speed = max(self.MIN_SPEED, min(self.MAX_SPEED, self.MIN_SPEED + speed_slope*self.sugar_rush))
         return speed
     
+    @property
+    def sugar_rush_limit(self) -> int:
+        """The highest level the sugar rush can reach now. It is lower during a cooldown."""
+        if self.cooldown_left == 0:
+            return self.MAX_SUGAR_RUSH
+        else:
+            return self.SUPER_RUSH_LEVEL
+    
     def change_health(self, delta: float) -> None:
         """Add delta to the health, within its limits. Use a negative delta for damage."""
         self.health = max(self.MIN_HEALTH, min(self.max_health, self.health + delta))
@@ -69,17 +84,35 @@ class Character(pygame.sprite.Sprite):
         self.max_health = max(self.MIN_HEALTH, self.max_health + delta)
         
     def change_sugar_rush(self, delta: float) -> None:
-        """Add delta to the sugar rush, within its limits. Use a negative delta to lower it."""
-        self.sugar_rush = max(self.MIN_SUGAR_RUSH, min(self.MAX_SUGAR_RUSH, self.sugar_rush + delta))
+        """Add delta to the sugar rush, within its limits, and start or end the super rush.
+
+        Use a negative delta to lower it.
+        """
+        self.sugar_rush = max(self.MIN_SUGAR_RUSH, min(self.sugar_rush_limit, self.sugar_rush + delta))
+
+        if self.in_super_rush:
+            if self.sugar_rush <= self.SUPER_RUSH_EXIT_LEVEL:
+                self.in_super_rush = False
+                self.cooldown_left = self.SUPER_RUSH_COOLDOWN
+        elif self.sugar_rush >= self.SUPER_RUSH_LEVEL and self.cooldown_left == 0:
+            self.in_super_rush = True
+
+
+
         
     def update_danger(self, dt: float) -> None:
         """Lower the health while the sugar rush is in a danger zone."""
         if self.sugar_rush == self.WITHDRAWAL_LEVEL or self.sugar_rush >= self.OVERDOSE_LEVEL:
             self.change_health(-self.DANGER_DAMAGE_RATE*dt)
+            
+    def update_cooldown(self, dt: float) -> None:
+        """Count the super rush cooldown down to 0."""
+        self.cooldown_left = max(0, self.cooldown_left-dt)
 
     def update(self, dt: float) -> None:
         """Call each frame with dt = seconds since last frame."""
         self.update_danger(dt)
+        self.update_cooldown(dt)
         
         current_speed = self.vel.length()
         speed_fraction = current_speed/self.speed

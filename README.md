@@ -10,7 +10,7 @@ Pick a character in the lobby, then collect as much sugar as you can before your
 
 | Item | Effect |
 |---|---|
-| Sugar | +1 point; raises your sugar rush by 10, which makes you faster; a new sugar appears |
+| Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new sugar appears |
 | Bomb | −35 health; a new bomb and a health potion appear |
 | Health potion | +35 health, up to your maximum |
 | Max-health potion (from chest) | +35 maximum health and a full heal |
@@ -19,7 +19,7 @@ Pick a character in the lobby, then collect as much sugar as you can before your
 
 When health reaches zero, the game-over screen shows your final and best scores, then returns you to the lobby.
 
-Your sugar rush drains over time, and faster while you move. At 0, and from 95 up, you lose 20 health per second.
+Your sugar rush drains over time, and faster while you move. At 0, and from 95 up, you lose 20 health per second. From 75 up you are in a super rush, which lasts until you drop to 65. For 10 seconds after that, your sugar rush cannot go above 75.
 
 ## Controls
 

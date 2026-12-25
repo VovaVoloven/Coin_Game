@@ -1,6 +1,4 @@
-import pygame
 import settings
-from game_elements import Sugar, Bomb, HealthPotion, Chest, Button
 
 # --- Spatial Hash Implementation ---
 class SpatialHash:

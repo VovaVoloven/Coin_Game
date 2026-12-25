@@ -32,10 +32,10 @@ class HUD:
         
         
         rows = [
-            Row("points",     f"Collected: {settings.points}",                                   (255, 255, 255)),
-            Row("best",       f"Best: {best}",                                               (251,  84,  43)),
-            Row("health",     f"Health:{math.ceil(player.health)}/{player.max_health}",                 (255,   0,   0)),
-            Row("sugar_rush", f"Sugar Rush:{player.sugar_rush:.1f}/{player.MAX_SUGAR_RUSH}", (204, 204, 204)),
+            Row("points",           f"Collected: {settings.points}",                               (255, 255, 255)),
+            Row("best",             f"Best: {best}",                                               (251,  84,  43)),
+            Row("health",           f"Health:{math.ceil(player.health)}/{player.max_health}",      (255,   0,   0)),
+            Row("sugar_rush",       f"Sugar Rush:{player.sugar_rush:.1f}/{player.sugar_rush_limit}", (69, 132, 216))                    
         ]
         
         
@@ -46,10 +46,12 @@ class HUD:
             rows.append(objective_row)
         
         rows.extend([
-            Row("current_speed", f"Current Speed:{current_speed:.1f}",   (204, 204, 204), debug=True),
-            Row("speed",         f"Speed:{player.speed:.1f}",            (204, 204, 204), debug=True),
-            Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",    (204, 204, 204), debug=True),
-            Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",  (204, 204, 204), debug=True)
+            Row("super_rush",    f"Super Rush:{player.in_super_rush}",        (195,  62, 210), debug=True),
+            Row("current_speed", f"Current Speed:{current_speed:.1f}",        (204, 204, 204), debug=True),
+            Row("speed",         f"Speed:{player.speed:.1f}",                 (204, 204, 204), debug=True),
+            Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",         (204, 204, 204), debug=True),
+            Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",       (204, 204, 204), debug=True),
+            Row("cooldown_left", f"Cooldown Left:{player.cooldown_left:.1f}", (204, 204, 204), debug=True)
             ]
         )
         
