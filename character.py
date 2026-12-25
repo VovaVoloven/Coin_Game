@@ -2,6 +2,9 @@ import pygame
 import settings
 
 class Character(pygame.sprite.Sprite):
+    
+    START_HEALTH: int = 3
+    MIN_HEALTH: int = 0
 
     MAX_SPEED:         float = 1400.0
     MIN_SPEED:         float = 400.0
@@ -27,6 +30,9 @@ class Character(pygame.sprite.Sprite):
         skin_path  = settings.SKINS[settings.selected_skin]
         self.image = pygame.image.load(skin_path).convert_alpha()
         self.rect  = self.image.get_rect()
+        
+        self.max_health = self.START_HEALTH
+        self.health     = self.START_HEALTH
         
         self.sugar_rush = self.START_SUGAR_RUSH
         self.drain_rate = self.DRAIN_WHEN_FULL
@@ -55,6 +61,14 @@ class Character(pygame.sprite.Sprite):
         speed_slope = (self.MAX_SPEED - self.MIN_SPEED)/self.MAX_SUGAR_RUSH
         speed = max(self.MIN_SPEED, min(self.MAX_SPEED, self.MIN_SPEED + speed_slope*self.sugar_rush))
         return speed
+    
+    def change_health(self, delta: int) -> None:
+        """Add delta to the health, within its limits. Use a negative delta for damage."""
+        self.health = max(self.MIN_HEALTH, min(self.max_health, self.health + delta))
+        
+    def change_max_health(self, delta: int) -> None:
+        """Add delta to the maximum health. The current health stays the same."""
+        self.max_health = max(self.MIN_HEALTH, self.max_health + delta)
         
     def change_sugar_rush(self, delta: float) -> None:
         """Add delta to the sugar rush, within its limits. Use a negative delta to lower it."""
@@ -65,7 +79,7 @@ class Character(pygame.sprite.Sprite):
             self.time_in_danger += dt
             if self.time_in_danger >= self.DAMAGE_INTERVAL:
                 self.time_in_danger -= self.DAMAGE_INTERVAL
-                settings.change_health(-1)
+                self.change_health(-1)
         else:
             self.time_in_danger = 0.0
 

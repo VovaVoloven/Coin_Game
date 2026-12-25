@@ -70,6 +70,6 @@ def check_collisions(character):
             spr.kill()
 
     # 5) Check for game over
-    if settings.health <= 0:
+    if character.health <= 0:
         return 'game_over'
     return 'continue'

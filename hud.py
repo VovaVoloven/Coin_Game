@@ -33,7 +33,7 @@ class HUD:
         rows = [
             Row("points",        f"Score: {settings.points}",            (255, 255, 255)),
             Row("best",          f"Best: {best}",                        (251,  84,  43)),
-            Row("health",        f"Health:{settings.health}",            (255,   0,   0)),
+            Row("health",        f"Health:{player.health}",            (255,   0,   0)),
         ]
         
         

@@ -80,7 +80,7 @@ stateDiagram-v2
 | `settings.py` | Window, asset paths, shared game state, sprite groups, objective setup |
 | `lobby.py` | Character-selection screen |
 | `level.py` | Game loop (60 FPS, delta-time based) |
-| `character.py` | Player movement physics |
+| `character.py` | The player's movement, sugar rush and health |
 | `game_elements.py` | `Obstacle` base class with a shared `spawn()`; coins, bombs, potions, chest, buttons |
 | `collisions.py` | Spatial-hash broad phase, then exact rectangle checks |
 | `objective.py` | Objective system and `ObjectiveManager` |
@@ -92,7 +92,7 @@ stateDiagram-v2
 ## Implementation notes
 
 - **Movement physics:**
-  - Key input sets a direction; speed ramps up from a base speed towards a cap.
+  - Key input sets a direction; the cookie accelerates towards a top speed that depends on the sugar rush.
   - Releasing the keys applies exponential damping, and velocity is zeroed at the screen edges.
   - All movement is scaled by delta time, so it's frame-rate independent.
 - **Collision detection:**

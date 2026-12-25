@@ -37,11 +37,9 @@ def init():
     BACKGROUND_IMG = pygame.image.load(get_resource_path('src/background.png')).convert()
 
     # Game state
-    global points, session_high, health, max_health
+    global points, session_high
     global selected_skin, high_score, _persisted
     points = session_high = 0
-    max_health = 3
-    health = max_health
     selected_skin = 'cookie'
 
     _persisted = persistence.load()
@@ -90,14 +88,6 @@ def change_points(delta):
     points += delta
     session_high = max(session_high, points)
 
-def change_health(delta):
-    global health
-    health = max(0, min(max_health, health + delta))
-    
-def change_max_health(delta):
-    global max_health
-    max_health = max(0, max_health + delta)
-
 def save_high_score():
     global high_score, _persisted
     if session_high > high_score:
@@ -110,9 +100,8 @@ def change_state(state):
     GAME_STATE = state
 
 def reset():
-    global points, session_high, health, max_health
+    global points, session_high
     points = session_high = 0
-    health = max_health = 3
     GAME_SPRITES.empty()
     LOBBY_SPRITES.empty()
     COINS.empty()
