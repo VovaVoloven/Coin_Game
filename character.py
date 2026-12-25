@@ -8,6 +8,8 @@ class Character(pygame.sprite.Sprite):
     ACCELERATION:      float = 6000.0
     DAMPING:           float = 15.0
     
+    DRAIN_FACTOR_STILL:  float = 0.25
+    DRAIN_FACTOR_MOVING: float = 1.0
     DRAIN_WHEN_FULL:   int   = 3
     DRAIN_WHEN_EMPTY:  int   = 9
     START_SUGAR_RUSH:  int   = 50
@@ -71,8 +73,14 @@ class Character(pygame.sprite.Sprite):
         """Call each frame with dt = seconds since last frame."""
         self.update_danger(dt)
         
+        current_speed = self.vel.length()
+        speed_fraction = current_speed/self.speed
+            
+        factor_slope = self.DRAIN_FACTOR_MOVING-self.DRAIN_FACTOR_STILL
+        drain_factor = factor_slope*speed_fraction + self.DRAIN_FACTOR_STILL
+        
         drain_slope = (self.DRAIN_WHEN_FULL - self.DRAIN_WHEN_EMPTY)/self.MAX_SUGAR_RUSH
-        self.drain_rate = self.DRAIN_WHEN_EMPTY + drain_slope * self.sugar_rush
+        self.drain_rate = drain_factor*(self.DRAIN_WHEN_EMPTY + drain_slope * self.sugar_rush)
         drain = self.drain_rate*dt
         self.change_sugar_rush(-drain)
         

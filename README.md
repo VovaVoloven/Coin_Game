@@ -19,7 +19,7 @@ Pick a character in the lobby, then collect as many coins as you can before your
 
 When health reaches zero, the game-over screen shows your final and best scores, then returns you to the lobby.
 
-Your sugar rush drains over time. At 0, and from 95 up, you lose 1 health per second.
+Your sugar rush drains over time, and faster while you move. At 0, and from 95 up, you lose 1 health per second.
 
 ## Controls
 
