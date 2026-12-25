@@ -1,21 +1,21 @@
 # Coin Collector
 
-A 2D arcade game in Python and Pygame: collect coins to score and speed up, dodge bombs, and complete objectives for rewards.
+A 2D arcade game in Python and Pygame: collect sugar to score and speed up, dodge bombs, and complete objectives for rewards.
 
 Solo personal project, built from scratch in April–May 2025 (original commits are under my previous GitHub account, DeadWatch0) and tidied up in September 2026.
 
 ## Gameplay
 
-Pick a character in the lobby, then collect as many coins as you can before your health runs out. You start with 100 health, 5 coins and 3 bombs on screen.
+Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health, 5 sugars and 3 bombs on screen.
 
 | Item | Effect |
 |---|---|
-| Coin | +1 point; raises your sugar rush by 10, which makes you faster; a new coin appears |
+| Sugar | +1 point; raises your sugar rush by 10, which makes you faster; a new sugar appears |
 | Bomb | −35 health; a new bomb and a health potion appear |
 | Health potion | +35 health, up to your maximum |
 | Max-health potion (from chest) | +35 maximum health and a full heal |
 | Slow-down potion (from chest) | Lowers your sugar rush by 30, which slows you down |
-| Chest | Appears when you complete the objective (collect 10 coins); opening it scatters its rewards around it |
+| Chest | Appears when you complete the objective (collect 10 sugars); opening it scatters its rewards around it |
 
 When health reaches zero, the game-over screen shows your final and best scores, then returns you to the lobby.
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `lobby.py` | Character-selection screen |
 | `level.py` | Game loop (60 FPS, delta-time based) |
 | `character.py` | The player's movement, sugar rush and health |
-| `game_elements.py` | `Obstacle` base class with a shared `spawn()`; coins, bombs, potions, chest, buttons |
+| `game_elements.py` | `Obstacle` base class with a shared `spawn()`; sugar, bombs, potions, chest, buttons |
 | `collisions.py` | Spatial-hash broad phase, then exact rectangle checks |
 | `objective.py` | Objective system and `ObjectiveManager` |
 | `hud.py` | Score and health display |
@@ -103,7 +103,7 @@ stateDiagram-v2
 - **Cached HUD text:** text is only re-rendered when a value changes.
 - **Objectives:**
   - Each objective pairs a check function with a reward callback, and `ObjectiveManager` runs them in sequence.
-  - Factories exist for "collect N coins" and "survive N seconds" objectives.
+  - Factories exist for "collect N sugars" and "survive N seconds" objectives.
 - **Path handling:** asset and save paths resolve relative to the code, or to PyInstaller's bundle directory, so the game runs from any working directory and as a frozen executable.
 
 ## Development notes

@@ -52,7 +52,7 @@ def init():
     LOBBY_SPRITES        = pygame.sprite.Group()
     GAME_SPRITES         = pygame.sprite.Group()
     BUTTONS              = pygame.sprite.Group()
-    SUGARS                = pygame.sprite.Group()
+    SUGARS               = pygame.sprite.Group()
     BOMBS                = pygame.sprite.Group()
     HEALTH_POTIONS       = pygame.sprite.Group()
     MAX_HEALTH_POTIONS   = pygame.sprite.Group()
@@ -70,8 +70,8 @@ def init():
     # Objectives
     from objective import ObjectiveManager, make_collect_objective
 
-    # Example: collect 50 sugars → spawn a chest + +1 max health
-    def reward_collect_50():
+    # Collect 10 sugars → a chest with two potions appears in the middle
+    def spawn_reward_chest():
         from game_elements import Chest, MaxHealthPotion, ReduceSpeedPotion
         sw, sh = WINDOW_DIMENSIONS
         Chest.spawn(GAME_SPRITES, CHESTS, position=(sw//2, sh//2), reward_specs=[
@@ -80,7 +80,7 @@ def init():
     ])
 
     ObjectiveManager.register(
-        make_collect_objective(10, reward_fn=reward_collect_50)
+        make_collect_objective(10, reward_fn=spawn_reward_chest)
     )
 
 def change_points(delta):
