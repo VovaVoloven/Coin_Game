@@ -32,7 +32,7 @@ class HUD:
         
         
         rows = [
-            Row("points",     f"Score: {settings.points}",                                   (255, 255, 255)),
+            Row("points",     f"Collected: {settings.points}",                                   (255, 255, 255)),
             Row("best",       f"Best: {best}",                                               (251,  84,  43)),
             Row("health",     f"Health:{math.ceil(player.health)}/{player.max_health}",                 (255,   0,   0)),
             Row("sugar_rush", f"Sugar Rush:{player.sugar_rush:.1f}/{player.MAX_SUGAR_RUSH}", (204, 204, 204)),

@@ -19,7 +19,7 @@ def init():
     global ICONS, SKINS, BACKGROUND_IMG
     ICONS = {
         'exit':                 get_resource_path('src/exit.png'),
-        'coin':                 get_resource_path('src/coin.png'),
+        'sugar':                get_resource_path('src/sugar.png'),
         'bomb':                 get_resource_path('src/bomb.png'),
         'health_potion':        get_resource_path('src/health_potion.png'),
         'max_health_potion':    get_resource_path('src/max_health_potion.png'),
@@ -47,12 +47,12 @@ def init():
 
     # Sprite groups
     global LOBBY_SPRITES, GAME_SPRITES, BUTTONS
-    global COINS, BOMBS, CHESTS, OBSTACLES
+    global SUGARS, BOMBS, CHESTS, OBSTACLES
     global HEALTH_POTIONS, MAX_HEALTH_POTIONS, REDUCE_SPEED_POTIONS
     LOBBY_SPRITES        = pygame.sprite.Group()
     GAME_SPRITES         = pygame.sprite.Group()
     BUTTONS              = pygame.sprite.Group()
-    COINS                = pygame.sprite.Group()
+    SUGARS               = pygame.sprite.Group()
     BOMBS                = pygame.sprite.Group()
     HEALTH_POTIONS       = pygame.sprite.Group()
     MAX_HEALTH_POTIONS   = pygame.sprite.Group()
@@ -70,8 +70,8 @@ def init():
     # Objectives
     from objective import ObjectiveManager, make_collect_objective
 
-    # Example: collect 50 coins → spawn a chest + +1 max health
-    def reward_collect_50():
+    # Collect 10 sugars → a chest with two potions appears in the middle
+    def spawn_reward_chest():
         from game_elements import Chest, MaxHealthPotion, ReduceSpeedPotion
         sw, sh = WINDOW_DIMENSIONS
         Chest.spawn(GAME_SPRITES, CHESTS, position=(sw//2, sh//2), reward_specs=[
@@ -80,7 +80,7 @@ def init():
     ])
 
     ObjectiveManager.register(
-        make_collect_objective(10, reward_fn=reward_collect_50)
+        make_collect_objective(10, reward_fn=spawn_reward_chest)
     )
 
 def change_points(delta):
@@ -104,7 +104,7 @@ def reset():
     points = session_high = 0
     GAME_SPRITES.empty()
     LOBBY_SPRITES.empty()
-    COINS.empty()
+    SUGARS.empty()
     BOMBS.empty()
     MAX_HEALTH_POTIONS.empty()
     HEALTH_POTIONS.empty()

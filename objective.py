@@ -16,7 +16,7 @@ def make_collect_objective(target_count, reward_fn=None):
     def check_fn():
         import settings
         return settings.points >= target_count
-    desc = f"Collect {target_count} coins"
+    desc = f"Collect {target_count} sugars"
     return Objective(desc, check_fn, reward_fn)
 
 def make_survive_objective(seconds, reward_fn=None):

@@ -1,7 +1,7 @@
 import pygame
 from pygame.locals import QUIT, MOUSEBUTTONDOWN
 import settings
-from game_elements import Coin, Bomb, ReduceSpeedPotion, Button
+from game_elements import Sugar, Bomb, ReduceSpeedPotion, Button
 from character import Character
 from collisions import check_collisions
 from game_over import show_game_over
@@ -23,9 +23,9 @@ def level_loop():
     player = Character()
     settings.GAME_SPRITES.add(player)
 
-    # 3) Spawn initial coins and bombs into GAME_SPRITES & their groups
+    # 3) Spawn initial sugars and bombs into GAME_SPRITES & their groups
     for _ in range(5):
-        Coin.spawn(settings.GAME_SPRITES, settings.COINS)
+        Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
     for _ in range(3):
         Bomb.spawn(settings.GAME_SPRITES, settings.BOMBS)
 
