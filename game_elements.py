@@ -81,11 +81,11 @@ class RewardMixin:
         """True once the grace period has passed."""
         return self._frames_to_activate <= 0
             
-class Coin(Obstacle):
+class Sugar(Obstacle):
     
-    TARGET_GROUP    : Final = lambda: settings.COINS
-    ICON_KEY        : Final = 'coin'
-    SUGAR_RUSH_GAIN : Final = 10
+    TARGET_GROUP = lambda: settings.SUGARS
+    ICON_KEY:        str   = "sugar"
+    SUGAR_RUSH_GAIN: float = 10.0
     
     def __init__(self, position=None):
         super().__init__(position)
@@ -93,8 +93,8 @@ class Coin(Obstacle):
     def on_collision(self, character):
         settings.change_points(1)
         character.change_sugar_rush(self.SUGAR_RUSH_GAIN)
-        # Respawn another coin
-        Coin.spawn(settings.GAME_SPRITES, settings.COINS)
+        # Respawn another sugar
+        Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
 
 class Bomb(Obstacle):
     ICON_KEY: str   = "bomb"

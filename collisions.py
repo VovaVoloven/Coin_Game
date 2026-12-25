@@ -1,6 +1,6 @@
 import pygame
 import settings
-from game_elements import Coin, Bomb, HealthPotion, Chest, Button
+from game_elements import Sugar, Bomb, HealthPotion, Chest, Button
 
 # --- Spatial Hash Implementation ---
 class SpatialHash:
@@ -58,7 +58,7 @@ def check_collisions(character):
     for spr in settings.OBSTACLES:
         _grid.insert(spr)
 
-    # 2) Coin collisions
+    # 2) Sugar collisions
     # Query nearby sprites before precise check
     candidates = _grid.query(character.rect)
     for spr in candidates:
