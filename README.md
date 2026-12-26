@@ -88,6 +88,7 @@ stateDiagram-v2
 | `persistence.py` | JSON save and load |
 | `game_over.py` | Game-over screen |
 | `preview_sprite.py` | Character preview in the lobby |
+| `effects.py` | Full-screen effects drawn over the game, such as the super rush flash |
 
 ## Implementation notes
 
