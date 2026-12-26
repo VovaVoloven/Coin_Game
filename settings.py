@@ -7,12 +7,12 @@ def init():
     pygame.init()
 
     # Window
-    global WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_DIMENSIONS, SCREEN, CLOCK, DEBUG
+    global WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_DIMENSIONS, SCREEN, CLOCK, DEBUG, ORIGIN
     WINDOW_WIDTH, WINDOW_HEIGHT = 1275, 690
     WINDOW_DIMENSIONS = (WINDOW_WIDTH, WINDOW_HEIGHT)
     SCREEN = pygame.display.set_mode(WINDOW_DIMENSIONS)
-    CLOCK = pygame.time.Clock()
-    DEBUG = False
+    CLOCK  = pygame.time.Clock()
+    DEBUG  = False
 
     # Assets
     global ICONS, SKINS, BACKGROUND_IMG

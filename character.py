@@ -74,6 +74,14 @@ class Character(pygame.sprite.Sprite):
             return self.MAX_SUGAR_RUSH
         else:
             return self.SUPER_RUSH_LEVEL
+        
+    @property
+    def super_rush_strength(self) -> float:
+        """How intense the super rush is, from 0 at its end to 1 at the maximum level."""
+        if not self.in_super_rush:
+            return 0.0
+        else:
+            return (self.sugar_rush - self.SUPER_RUSH_EXIT_LEVEL) / (self.MAX_SUGAR_RUSH - self.SUPER_RUSH_EXIT_LEVEL)
     
     def change_health(self, delta: float) -> None:
         """Add delta to the health, within its limits. Use a negative delta for damage."""

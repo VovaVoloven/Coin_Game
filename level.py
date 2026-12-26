@@ -3,8 +3,8 @@ from pygame.locals import QUIT, MOUSEBUTTONDOWN
 from collisions    import check_collisions
 from objective     import ObjectiveManager
 from game_over     import show_game_over
+from effects       import Flash, ColourFilter
 from character     import Character
-from effects       import Flash
 from hud           import HUD
 import settings
 import pygame
@@ -21,6 +21,7 @@ def level_loop():
 
     hud = HUD()
     flash = Flash()
+    colour_filter = ColourFilter()
     
     # 2) Create & add the player
     player = Character()
@@ -109,6 +110,7 @@ def level_loop():
         # --- Drawing ---
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
+        colour_filter.draw(screen, player.super_rush_strength)
         hud.draw(screen, is_debug_on, player)
         flash.draw(screen)
         pygame.display.flip()
