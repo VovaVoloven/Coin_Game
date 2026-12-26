@@ -23,3 +23,17 @@ class Flash:
         if self.time_left:
             self.surface.set_alpha(255 * self.time_left / self.DURATION)
             screen.blit(self.surface, (0, 0))
+            
+class ColourFilter:
+    """A pink tint over the game that gets stronger with the super rush."""
+    MAGENTA_PINK: tuple[int, int, int] = (255, 70, 170)
+    MAX_OPACITY:  int                  = 110
+    
+    def __init__(self) -> None:
+        self.surface = Surface(settings.WINDOW_DIMENSIONS)
+        self.surface.fill(self.MAGENTA_PINK)
+        self.surface.set_alpha(0)
+        
+    def draw(self, screen: Surface, strength: float) -> None:
+        self.surface.set_alpha(strength*self.MAX_OPACITY)
+        screen.blit(self.surface, (0, 0))
