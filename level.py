@@ -1,12 +1,13 @@
-import pygame
-from pygame.locals import QUIT, MOUSEBUTTONDOWN
-import settings
 from game_elements import Sugar, Bomb, ReduceSpeedPotion, Button
-from character import Character
-from collisions import check_collisions
-from game_over import show_game_over
-from hud import HUD
-from objective import ObjectiveManager
+from pygame.locals import QUIT, MOUSEBUTTONDOWN
+from collisions    import check_collisions
+from objective     import ObjectiveManager
+from game_over     import show_game_over
+from character     import Character
+from effects       import Flash
+from hud           import HUD
+import settings
+import pygame
 
 
 def level_loop():
@@ -15,9 +16,11 @@ def level_loop():
     is_debug_on = settings.DEBUG
     screen = settings.SCREEN
     clock  = settings.CLOCK
-    w, h   = settings.WINDOW_DIMENSIONS
+    
+    was_in_super_rush = False
 
     hud = HUD()
+    flash = Flash()
     
     # 2) Create & add the player
     player = Character()
@@ -90,13 +93,22 @@ def level_loop():
             return settings.STATE_LOBBY
         
         # Updates
+        if player.in_super_rush and not was_in_super_rush:
+            flash.start()
+            
+        was_in_super_rush = player.in_super_rush
+
+        flash.update(dt)
+        
         for sugar in settings.SUGARS:
             sugar.update_image(player.in_super_rush)
 
         ObjectiveManager.update_all()
+        
 
         # --- Drawing ---
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
         hud.draw(screen, is_debug_on, player)
+        flash.draw(screen)
         pygame.display.flip()
