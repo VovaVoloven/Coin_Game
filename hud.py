@@ -54,7 +54,9 @@ class HUD:
             Row("current_speed", f"Current Speed:{current_speed:.1f}",        (204, 204, 204), debug=True),
             Row("speed",         f"Speed:{player.speed:.1f}",                 (204, 204, 204), debug=True),
             Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",         (204, 204, 204), debug=True),
-            Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",       (204, 204, 204), debug=True)
+            Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",       (204, 204, 204), debug=True),
+            Row("cuurent_phase", f"Current Phase:{}"                          (204, 204, 204), debug=True),
+            Row("phase_time",    f"Phase Time:{}",                            (204, 204, 204), debug=True)
             ]
         )
         

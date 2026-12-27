@@ -5,6 +5,7 @@ from collisions    import check_collisions
 from objective     import ObjectiveManager
 from game_over     import show_game_over
 from character     import Character
+from oven          import Oven
 from hud           import HUD
 import settings
 import pygame
@@ -37,6 +38,8 @@ def level_loop():
     settings.GAME_SPRITES.add(player)
     
     wanted_sugars = START_SUGARS
+    
+    room = Oven()
 
     # 4) In-game “back to lobby” button
     lobby_btn = Button('lobby',
@@ -109,6 +112,7 @@ def level_loop():
         was_in_super_rush = player.in_super_rush
 
         flash.update(dt)
+        room.update(dt)
         
         for sugar in settings.SUGARS:
             sugar.update_image(player.super_rush_wear_off)
