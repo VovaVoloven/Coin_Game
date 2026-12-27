@@ -1,16 +1,25 @@
-from game_elements import Sugar, Caramel, ReduceSpeedPotion, Button
+from game_elements import Sugar, Obstacle, ReduceSpeedPotion, Button
 from pygame.locals import QUIT, MOUSEBUTTONDOWN
+from effects       import Flash, ColourFilter
 from collisions    import check_collisions
 from objective     import ObjectiveManager
 from game_over     import show_game_over
-from effects       import Flash, ColourFilter
 from character     import Character
 from hud           import HUD
 import settings
 import pygame
+import random
 
+START_SUGARS: int = 5
+
+def top_up(wanted_class: type[Obstacle], wanted_count: int) -> None:
+    target_group = wanted_class.TARGET_GROUP()
+    while len(target_group) < wanted_count:
+        
+        wanted_class.spawn(settings.GAME_SPRITES, target_group)
 
 def level_loop():
+    
     # 1) Start a fresh session
     settings.reset()
     is_debug_on = settings.DEBUG
@@ -26,12 +35,8 @@ def level_loop():
     # 2) Create & add the player
     player = Character()
     settings.GAME_SPRITES.add(player)
-
-    # 3) Spawn initial sugars and caramels into GAME_SPRITES & their groups
-    for _ in range(5):
-        Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
-    for _ in range(3):
-        Caramel.spawn(settings.GAME_SPRITES, settings.CARAMELS)
+    
+    wanted_sugars = START_SUGARS
 
     # 4) In-game “back to lobby” button
     lobby_btn = Button('lobby',
@@ -60,7 +65,6 @@ def level_loop():
                 if ev.key == pygame.K_c and is_debug_on:
                     amount = 10
                     player.change_sugar_rush(amount)
-
 
             if ev.type == MOUSEBUTTONDOWN:
                 for btn in settings.BUTTONS:
@@ -96,6 +100,11 @@ def level_loop():
         # Updates
         if player.in_super_rush and not was_in_super_rush:
             flash.start()
+            
+        if was_in_super_rush and not player.in_super_rush:
+            random.choice(settings.SUGARS.sprites()).burn()
+            
+        top_up(Sugar, wanted_sugars)
             
         was_in_super_rush = player.in_super_rush
 

@@ -6,12 +6,12 @@ Solo personal project, built from scratch in April–May 2025 (original commits 
 
 ## Gameplay
 
-Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health, 5 sugars and 3 puddles of hot caramel on screen.
+Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health and 5 sugars on screen. The floor is clear at first, but each time a super rush ends, one sugar burns into a puddle of hot caramel.
 
 | Item | Effect |
 |---|---|
 | Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new sugar appears |
-| Hot caramel | −35 health; a new puddle and a health potion appear |
+| Hot caramel | −35 health; the puddle disappears and a health potion appears |
 | Health potion | +35 health, up to your maximum |
 | Max-health potion (from chest) | +35 maximum health and a full heal |
 | Slow-down potion (from chest) | Lowers your sugar rush by 30, which slows you down |

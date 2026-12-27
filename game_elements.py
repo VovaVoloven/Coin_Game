@@ -110,6 +110,10 @@ class Sugar(Obstacle):
         last_index = len(self.frames) - 1
         self.image = self.frames[round(wear_off*last_index)]
         
+    def burn (self) -> None:
+        Caramel.spawn(settings.GAME_SPRITES, settings.CARAMELS, self.rect.topleft)
+        self.kill()
+        
     def on_collision(self, character: Character) -> None:
         if (character.in_super_rush):
             settings.change_points(self.CRYSTAL_VALUE)
@@ -117,8 +121,6 @@ class Sugar(Obstacle):
             settings.change_points(self.VALUE)
             
         character.change_sugar_rush(self.SUGAR_RUSH_GAIN)
-        # Respawn another sugar
-        Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
 
 class Caramel(Obstacle):
     ICON_KEY: str   = "caramel"
@@ -130,7 +132,6 @@ class Caramel(Obstacle):
     
     def on_collision(self, character):
         character.change_health(-self.DAMAGE)
-        Caramel.spawn(settings.GAME_SPRITES, settings.CARAMELS)
         HealthPotion.spawn(settings.GAME_SPRITES, settings.HEALTH_POTIONS)
 
 class HealthPotion(RewardMixin, Obstacle):
