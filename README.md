@@ -1,17 +1,17 @@
 # Coin Collector
 
-A 2D arcade game in Python and Pygame: collect sugar to score and speed up, dodge bombs, and complete objectives for rewards.
+A 2D arcade game in Python and Pygame: collect sugar to score and speed up, dodge hot caramel, and complete objectives for rewards.
 
 Solo personal project, built from scratch in April–May 2025 (original commits are under my previous GitHub account, DeadWatch0) and tidied up in September 2026.
 
 ## Gameplay
 
-Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health, 5 sugars and 3 bombs on screen.
+Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health, 5 sugars and 3 puddles of hot caramel on screen.
 
 | Item | Effect |
 |---|---|
 | Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new sugar appears |
-| Bomb | −35 health; a new bomb and a health potion appear |
+| Hot caramel | −35 health; a new puddle and a health potion appear |
 | Health potion | +35 health, up to your maximum |
 | Max-health potion (from chest) | +35 maximum health and a full heal |
 | Slow-down potion (from chest) | Lowers your sugar rush by 30, which slows you down |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `lobby.py` | Character-selection screen |
 | `level.py` | Game loop (60 FPS, delta-time based) |
 | `character.py` | The player's movement, sugar rush and health |
-| `game_elements.py` | `Obstacle` base class with a shared `spawn()`; sugar, bombs, potions, chest, buttons |
+| `game_elements.py` | `Obstacle` base class with a shared `spawn()`; sugar, caramel, potions, chest, buttons |
 | `collisions.py` | Spatial-hash broad phase, then exact rectangle checks |
 | `objective.py` | Objective system and `ObjectiveManager` |
 | `hud.py` | Score and health display |

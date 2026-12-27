@@ -17,18 +17,18 @@ def init():
     # Assets
     global ICONS, SKINS, BACKGROUND_IMG
     ICONS = {
-        'exit':                 get_resource_path('src/exit.png'),
-        'sugar':                get_resource_path('src/sugar.png'),
-        'sugar_crumble':        get_resource_path('src/sugar_crumble.png'),
-        'bomb':                 get_resource_path('src/bomb.png'),
-        'health_potion':        get_resource_path('src/health_potion.png'),
-        'max_health_potion':    get_resource_path('src/max_health_potion.png'),
-        'reduce_speed_potion':  get_resource_path('src/reduce_speed_potion.png'),
-        'buttonRight':          get_resource_path('src/buttonRight.png'),
-        'buttonLeft':           get_resource_path('src/buttonLeft.png'),
-        'start':                get_resource_path('src/start.png'),
-        'lobby':                get_resource_path('src/lobby.png'),
-        'chest':                get_resource_path('src/chest.png'),
+        'exit':                get_resource_path('src/exit.png'),
+        'sugar':               get_resource_path('src/sugar.png'),
+        'sugar_crumble':       get_resource_path('src/sugar_crumble.png'),
+        'caramel':             get_resource_path('src/caramel.png'),
+        'health_potion':       get_resource_path('src/health_potion.png'),
+        'max_health_potion':   get_resource_path('src/max_health_potion.png'),
+        'reduce_speed_potion': get_resource_path('src/reduce_speed_potion.png'),
+        'buttonRight':         get_resource_path('src/buttonRight.png'),
+        'buttonLeft':          get_resource_path('src/buttonLeft.png'),
+        'start':               get_resource_path('src/start.png'),
+        'lobby':               get_resource_path('src/lobby.png'),
+        'chest':               get_resource_path('src/chest.png'),
     }
     SKINS = {
         'cookie': get_resource_path('src/cookie.png'),
@@ -47,13 +47,13 @@ def init():
 
     # Sprite groups
     global LOBBY_SPRITES, GAME_SPRITES, BUTTONS
-    global SUGARS, BOMBS, CHESTS, OBSTACLES
+    global SUGARS, CARAMELS, CHESTS, OBSTACLES
     global HEALTH_POTIONS, MAX_HEALTH_POTIONS, REDUCE_SPEED_POTIONS
     LOBBY_SPRITES        = pygame.sprite.Group()
     GAME_SPRITES         = pygame.sprite.Group()
     BUTTONS              = pygame.sprite.Group()
     SUGARS               = pygame.sprite.Group()
-    BOMBS                = pygame.sprite.Group()
+    CARAMELS             = pygame.sprite.Group()
     HEALTH_POTIONS       = pygame.sprite.Group()
     MAX_HEALTH_POTIONS   = pygame.sprite.Group()
     REDUCE_SPEED_POTIONS = pygame.sprite.Group()
@@ -105,7 +105,7 @@ def reset():
     GAME_SPRITES.empty()
     LOBBY_SPRITES.empty()
     SUGARS.empty()
-    BOMBS.empty()
+    CARAMELS.empty()
     MAX_HEALTH_POTIONS.empty()
     HEALTH_POTIONS.empty()
     REDUCE_SPEED_POTIONS.empty()
