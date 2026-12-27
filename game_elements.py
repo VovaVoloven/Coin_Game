@@ -1,4 +1,3 @@
-from pygame.sprite import Group
 from character import Character
 import pygame
 import random
@@ -84,26 +83,32 @@ class RewardMixin:
 class Sugar(Obstacle):
     
     TARGET_GROUP = lambda: settings.SUGARS
-    ICON_KEY:         str   = "sugar"
-    CRYSTAL_ICON_KEY: str   = "crystal_sugar"
-    SUGAR_RUSH_GAIN:  float = 10.0
-    CRYSTAL_VALUE:    int   = 5
-    VALUE:            int   = 1
+    ICON_KEY:          str   = "sugar"
+    CRUMBLE_SHEET_KEY: str   = "sugar_crumble"
+    SUGAR_RUSH_GAIN:   float = 10.0
+    CRYSTAL_VALUE:     int   = 5
+    VALUE:             int   = 1
     
     def __init__(self, position=None):
         super().__init__(position)
         
-        crystal_icon_path = settings.ICONS[self.CRYSTAL_ICON_KEY]
+        sheet_path = settings.ICONS[self.CRUMBLE_SHEET_KEY]
+        sheet = pygame.image.load(sheet_path).convert_alpha()
         
-        self.sugar_image   = self.image
-        self.crystal_image = pygame.image.load(crystal_icon_path).convert_alpha()
+        w, h = self.rect.size
+        count = sheet.get_width() // w
         
-    def update_image(self, in_super_rush: bool) -> None:
-        """Show the crystal picture during a super rush, and the normal one otherwise."""
-        if in_super_rush:
-            self.image = self.crystal_image
-        else:
-            self.image = self.sugar_image
+        self.frames = []
+        
+        for i in range(count):
+            window = (i*w, 0, w, h)
+            self.frames.append(sheet.subsurface(window))
+        
+        
+    def update_image(self, wear_off:float) -> None:
+        """Show the frame that matches how far the super rush has worn off."""
+        last_index = len(self.frames) - 1
+        self.image = self.frames[round(wear_off*last_index)]
         
     def on_collision(self, character: Character) -> None:
         if (character.in_super_rush):
