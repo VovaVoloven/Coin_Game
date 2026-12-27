@@ -23,6 +23,7 @@ class Character(pygame.sprite.Sprite):
     SUPER_RUSH_LEVEL:        int   = 75
     SUPER_RUSH_EXIT_LEVEL:   int   = 65
     SUPER_RUSH_COOLDOWN:     float = 10.0
+    COOLDOWN_PENALTY:        float = 1.0
     
     DANGER_DAMAGE_RATE:      float = 20.0
     OVERDOSE_LEVEL:          int   = 95
@@ -101,10 +102,13 @@ class Character(pygame.sprite.Sprite):
         
     def change_sugar_rush(self, delta: float) -> None:
         """Add delta to the sugar rush, within its limits, and start or end the super rush.
-
+        
         Use a negative delta to lower it.
         """
         self.sugar_rush = max(self.MIN_SUGAR_RUSH, min(self.sugar_rush_limit, self.sugar_rush + delta))
+        
+        if self.cooldown_left and self.sugar_rush >= self.sugar_rush_limit:
+            self.cooldown_left += self.COOLDOWN_PENALTY
 
         if self.in_super_rush:
             if self.sugar_rush <= self.SUPER_RUSH_EXIT_LEVEL:
