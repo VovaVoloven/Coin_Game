@@ -1,29 +1,52 @@
+from typing import NamedTuple
 from enum import Enum, auto
+import settings
 
 class Phase(Enum):
     CALM    = auto()
     WARNING = auto()
     HOT     = auto()
+    
+class PhaseRules(NamedTuple):
+    duration:      float
+    wanted_sugars: int
+
 class Oven:
     
     PHASES = list(Phase)
     
-    DURATIONS: dict[Phase, float] = {
-        Phase.CALM:    30.0,
-        Phase.WARNING: 3.0,
-        Phase.HOT:     3.0
+    PHASE_RULES: dict[Phase, PhaseRules] = {
+        Phase.CALM:    PhaseRules(10.0, 5),
+        Phase.WARNING: PhaseRules(3.0, 5),
+        Phase.HOT:     PhaseRules(5, 0)
     }
     
     def __init__(self) -> None:
         self.phase: Phase = Phase.CALM
-        self.time_left: float = self.DURATIONS[Phase.CALM]
+        self.time_left: float = self.PHASE_RULES[Phase.CALM].duration
         
+    @property
+    def wanted_sugars(self) -> int:
+        return self.PHASE_RULES[self.phase].wanted_sugars
+        
+    @property
+    def hotness_strength(self) -> float:
+        strength = (self.PHASE_RULES[Phase.CALM]-self.time_left)/self.PHASE_RULES[Phase.CALM]
+        return strength
+    
     def update(self, dt: float) -> None:
         self.time_left = max(0, self.time_left - dt)
-        self.progress_phase(self.time_left)
+        self.progress_phase()
         
     def progress_phase(self) -> None:
         if not self.time_left:
             next_phase = self.PHASES[(self.PHASES.index(self.phase) + 1) % len(self.PHASES)]
+            if next_phase == Phase.HOT:
+                for sugar in settings.SUGARS:
+                    sugar.burn()
+            elif next_phase == Phase.CALM:
+                for caramel in settings.CARAMELS:
+                    caramel.kill()
+                    
             self.phase = next_phase
-            self.time_left = self.DURATIONS[next_phase]
+            self.time_left = self.PHASE_RULES[next_phase].duration

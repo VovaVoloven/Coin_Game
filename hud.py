@@ -3,6 +3,7 @@ from pygame.font import SysFont, Font
 from typing import NamedTuple
 from character import Character
 from objective import ObjectiveManager
+from oven import Oven
 import settings
 import math
 
@@ -18,7 +19,7 @@ class HUD:
         self._last: dict[str, str] = {}
         self._surf: dict[str, Surface]= {}
 
-    def draw(self, screen: Surface, debug: bool, player: Character) -> None:
+    def draw(self, screen: Surface, debug: bool, player: Character, room: Oven) -> None:
         """
         Draw the score, best, health and sugar rush, plus the debug lines if debug is on.
 
@@ -50,13 +51,12 @@ class HUD:
             rows.append(cooldown_row)
         
         rows.extend([
-            Row("super_rush",    f"Super Rush:{player.in_super_rush}",        (195,  62, 210), debug=True),
-            Row("current_speed", f"Current Speed:{current_speed:.1f}",        (204, 204, 204), debug=True),
-            Row("speed",         f"Speed:{player.speed:.1f}",                 (204, 204, 204), debug=True),
-            Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",         (204, 204, 204), debug=True),
-            Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",       (204, 204, 204), debug=True),
-            Row("cuurent_phase", f"Current Phase:{}"                          (204, 204, 204), debug=True),
-            Row("phase_time",    f"Phase Time:{}",                            (204, 204, 204), debug=True)
+            Row("super_rush",    f"Super Rush:{player.in_super_rush}",            (195,  62, 210), debug=True),
+            Row("current_speed", f"Current Speed:{current_speed:.1f}",            (204, 204, 204), debug=True),
+            Row("speed",         f"Speed:{player.speed:.1f}",                     (204, 204, 204), debug=True),
+            Row("max_speed",     f"Max Speed:{player.MAX_SPEED:.1f}",             (204, 204, 204), debug=True),
+            Row("drain_rate",    f"Drain Rate:{player.drain_rate:.1f}",           (204, 204, 204), debug=True),
+            Row("oven",          f"Oven: {room.phase.name} {room.time_left:.1f}", (204, 204, 204), debug=True)
             ]
         )
         
