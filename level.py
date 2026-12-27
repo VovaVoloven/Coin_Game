@@ -1,4 +1,4 @@
-from game_elements import Sugar, Bomb, ReduceSpeedPotion, Button
+from game_elements import Sugar, Caramel, ReduceSpeedPotion, Button
 from pygame.locals import QUIT, MOUSEBUTTONDOWN
 from collisions    import check_collisions
 from objective     import ObjectiveManager
@@ -27,11 +27,11 @@ def level_loop():
     player = Character()
     settings.GAME_SPRITES.add(player)
 
-    # 3) Spawn initial sugars and bombs into GAME_SPRITES & their groups
+    # 3) Spawn initial sugars and caramels into GAME_SPRITES & their groups
     for _ in range(5):
         Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
     for _ in range(3):
-        Bomb.spawn(settings.GAME_SPRITES, settings.BOMBS)
+        Caramel.spawn(settings.GAME_SPRITES, settings.CARAMELS)
 
     # 4) In-game “back to lobby” button
     lobby_btn = Button('lobby',

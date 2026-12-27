@@ -120,17 +120,17 @@ class Sugar(Obstacle):
         # Respawn another sugar
         Sugar.spawn(settings.GAME_SPRITES, settings.SUGARS)
 
-class Bomb(Obstacle):
-    ICON_KEY: str   = "bomb"
+class Caramel(Obstacle):
+    ICON_KEY: str   = "caramel"
     DAMAGE:   float = 35.0
     
     def __init__(self, position=None):
         super().__init__(position)
-        self.group = settings.BOMBS
+        self.group = settings.CARAMELS
     
     def on_collision(self, character):
         character.change_health(-self.DAMAGE)
-        Bomb.spawn(settings.GAME_SPRITES, settings.BOMBS)
+        Caramel.spawn(settings.GAME_SPRITES, settings.CARAMELS)
         HealthPotion.spawn(settings.GAME_SPRITES, settings.HEALTH_POTIONS)
 
 class HealthPotion(RewardMixin, Obstacle):
