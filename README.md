@@ -34,7 +34,7 @@ Your sugar rush drains over time, and faster while you move. At 0, and from 95 u
 
 ## Running it
 
-Requires Python 3 and pygame 2.6.1 (pinned in `requirements.txt`).
+Requires Python 3.10 to 3.13 and pygame 2.6.1 (pinned in `requirements.txt`). On Windows, pygame 2.6.1 has no prebuilt package for Python 3.14, so installing it there fails.
 
 ```bash
 python -m venv .venv
