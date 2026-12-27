@@ -102,7 +102,7 @@ def level_loop():
         flash.update(dt)
         
         for sugar in settings.SUGARS:
-            sugar.update_image(player.in_super_rush)
+            sugar.update_image(player.super_rush_wear_off)
 
         ObjectiveManager.update_all()
         

@@ -82,6 +82,14 @@ class Character(pygame.sprite.Sprite):
             return 0.0
         else:
             return (self.sugar_rush - self.SUPER_RUSH_EXIT_LEVEL) / (self.MAX_SUGAR_RUSH - self.SUPER_RUSH_EXIT_LEVEL)
+        
+    @property
+    def super_rush_wear_off(self) -> float:
+        """How far the super rush has worn off, from 0 at its starting level to 1 at its end."""
+        if not self.in_super_rush:
+            return 1.0
+        else:
+            return max (0, (self.SUPER_RUSH_LEVEL - self.sugar_rush) / (self.SUPER_RUSH_LEVEL - self.SUPER_RUSH_EXIT_LEVEL))
     
     def change_health(self, delta: float) -> None:
         """Add delta to the health, within its limits. Use a negative delta for damage."""

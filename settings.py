@@ -19,7 +19,7 @@ def init():
     ICONS = {
         'exit':                 get_resource_path('src/exit.png'),
         'sugar':                get_resource_path('src/sugar.png'),
-        'crystal_sugar':        get_resource_path('src/crystal_sugar.png'),
+        'sugar_crumble':        get_resource_path('src/sugar_crumble.png'),
         'bomb':                 get_resource_path('src/bomb.png'),
         'health_potion':        get_resource_path('src/health_potion.png'),
         'max_health_potion':    get_resource_path('src/max_health_potion.png'),
