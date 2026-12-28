@@ -80,35 +80,54 @@ class RewardMixin:
         """True once the grace period has passed."""
         return self._frames_to_activate <= 0
             
+            
+def cut_frames(key: str, frame_size: tuple[int, int]) -> list[pygame.Surface]:
+    """Load a sprite sheet and cut it into frames of frame_size, from left to right."""
+    sheet_path = settings.ICONS[key]
+    sheet = pygame.image.load(sheet_path).convert_alpha()
+    
+    w, h = frame_size
+    count = sheet.get_width() // w
+    frames = []
+    
+    for i in range(count):
+        window = (i*w, 0, w, h)
+        frames.append(sheet.subsurface(window))
+        
+    return frames
+        
 class Sugar(Obstacle):
     
     TARGET_GROUP = lambda: settings.SUGARS
-    ICON_KEY:          str   = "sugar"
-    CRUMBLE_SHEET_KEY: str   = "sugar_crumble"
-    SUGAR_RUSH_GAIN:   float = 10.0
-    CRYSTAL_VALUE:     int   = 5
-    VALUE:             int   = 1
+    ICON_KEY:               str   = "sugar"
+    CRUMBLE_SHEET_KEY:      str   = "sugar_crumble"
+    SUGAR_MELT_SHEET_KEY:   str   = "sugar_melt"
+    CRYSTAL_MELT_SHEET_KEY: str   = "crystal_melt"
+    SUGAR_RUSH_GAIN:        float = 10.0
+    CRYSTAL_VALUE:          int   = 5
+    VALUE:                  int   = 1
     
     def __init__(self, position=None):
         super().__init__(position)
+
+        self.sugar_crumble_frames = cut_frames(self.CRUMBLE_SHEET_KEY, self.rect.size)
+        self.sugar_melt_frames    = cut_frames(self.SUGAR_MELT_SHEET_KEY, self.rect.size)
+        self.crystal_melt_frames  = cut_frames(self.CRYSTAL_MELT_SHEET_KEY, self.rect.size)
         
-        sheet_path = settings.ICONS[self.CRUMBLE_SHEET_KEY]
-        sheet = pygame.image.load(sheet_path).convert_alpha()
-        
-        w, h = self.rect.size
-        count = sheet.get_width() // w
-        
-        self.frames = []
-        
-        for i in range(count):
-            window = (i*w, 0, w, h)
-            self.frames.append(sheet.subsurface(window))
-        
-        
-    def update_image(self, wear_off:float) -> None:
-        """Show the frame that matches how far the super rush has worn off."""
-        last_index = len(self.frames) - 1
-        self.image = self.frames[round(wear_off*last_index)]
+    def update_image(self, wear_off: float, hotness: float) -> None:
+        """Show the melting frame if the room is heating up, otherwise the crumbling one."""
+        if hotness > 0:
+            progress = hotness
+            if wear_off == 1:
+                frames = self.sugar_melt_frames
+            else:
+                frames = self.crystal_melt_frames
+        else:
+            frames = self.sugar_crumble_frames
+            progress = wear_off
+            
+        last_index = len(frames) - 1
+        self.image = frames[round(progress*last_index)]
         
     def burn (self) -> None:
         Caramel.spawn(settings.GAME_SPRITES, settings.CARAMELS, self.rect.topleft)

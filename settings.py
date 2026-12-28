@@ -20,6 +20,8 @@ def init():
         'exit':                get_resource_path('src/exit.png'),
         'sugar':               get_resource_path('src/sugar.png'),
         'sugar_crumble':       get_resource_path('src/sugar_crumble.png'),
+        'sugar_melt':          get_resource_path('src/sugar_melt.png'),
+        'crystal_melt':        get_resource_path('src/crystal_melt.png'),
         'caramel':             get_resource_path('src/caramel.png'),
         'health_potion':       get_resource_path('src/health_potion.png'),
         'max_health_potion':   get_resource_path('src/max_health_potion.png'),

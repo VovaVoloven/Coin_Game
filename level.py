@@ -5,12 +5,10 @@ from collisions    import check_collisions
 from objective     import ObjectiveManager
 from game_over     import show_game_over
 from character     import Character
+from oven          import Oven
 from hud           import HUD
 import settings
 import pygame
-import random
-
-START_SUGARS: int = 5
 
 def top_up(wanted_class: type[Obstacle], wanted_count: int) -> None:
     target_group = wanted_class.TARGET_GROUP()
@@ -36,7 +34,7 @@ def level_loop():
     player = Character()
     settings.GAME_SPRITES.add(player)
     
-    wanted_sugars = START_SUGARS
+    room = Oven()
 
     # 4) In-game “back to lobby” button
     lobby_btn = Button('lobby',
@@ -101,17 +99,16 @@ def level_loop():
         if player.in_super_rush and not was_in_super_rush:
             flash.start()
             
-        if was_in_super_rush and not player.in_super_rush:
-            random.choice(settings.SUGARS.sprites()).burn()
+        room.update(dt)
             
-        top_up(Sugar, wanted_sugars)
+        top_up(Sugar, room.wanted_sugars)
             
         was_in_super_rush = player.in_super_rush
 
         flash.update(dt)
         
         for sugar in settings.SUGARS:
-            sugar.update_image(player.super_rush_wear_off)
+            sugar.update_image(player.super_rush_wear_off, room.hotness)
 
         ObjectiveManager.update_all()
         
@@ -120,6 +117,6 @@ def level_loop():
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
         colour_filter.draw(screen, player.super_rush_strength)
-        hud.draw(screen, is_debug_on, player)
+        hud.draw(screen, is_debug_on, player, room)
         flash.draw(screen)
         pygame.display.flip()
