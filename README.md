@@ -6,11 +6,11 @@ Solo personal project, built from scratch in April–May 2025 (original commits 
 
 ## Gameplay
 
-Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health and 5 sugars on screen. The floor is clear at first, but each time a super rush ends, one sugar burns into a puddle of hot caramel.
+Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health and 5 sugars on screen. The room is an oven that keeps heating up: after 10 calm seconds the sugar starts to melt, 3 seconds later whatever is left turns into puddles of hot caramel, and after 5 more seconds the caramel is gone and fresh sugar appears.
 
 | Item | Effect |
 |---|---|
-| Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new sugar appears |
+| Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new one appears, unless the oven is heating up |
 | Hot caramel | −35 health; the puddle disappears and a health potion appears |
 | Health potion | +35 health, up to your maximum |
 | Max-health potion (from chest) | +35 maximum health and a full heal |
@@ -29,7 +29,7 @@ Your sugar rush drains over time, and faster while you move. At 0, and from 95 u
 | Change character (lobby) | Click the left / right buttons |
 | Start (lobby) | Click Start |
 | Back to lobby / quit (in game) | Buttons in the top-right corner |
-| Show or hide movement stats (in game) | F3 |
+| Show or hide movement and oven stats (in game) | F3 |
 | Spawn a slow-down potion / add 10 to the sugar rush (stats showing) | P / C |
 
 ## Running it
@@ -89,6 +89,7 @@ stateDiagram-v2
 | `game_over.py` | Game-over screen |
 | `preview_sprite.py` | Character preview in the lobby |
 | `effects.py` | Full-screen effects drawn over the game, such as the super rush flash |
+| `oven.py` | The oven room: its cycle of calm, warning and heat, which melts the sugar |
 
 ## Implementation notes
 
@@ -117,4 +118,4 @@ The repo's Claude Code settings deny AI edits to the Python source files and ask
 
 The pixel art in `src/` was made for this game with AI assistance (Claude), replacing earlier placeholder images. It uses 4-pixel blocks, or 2-pixel blocks for the small Lobby and Exit buttons.
 
-An image's size sets its hit area, so keep a replacement image the same size as the original. `src/skins/`, `src/coins/`, `src/bombs/` and `src/backgrounds/` hold extra variants that the game does not load yet. `src/sugar_crumble.png` is a sprite sheet: 17 frames side by side, each the size of `sugar.png`, from crystal to white sugar.
+An image's size sets its hit area, so keep a replacement image the same size as the original. `src/skins/`, `src/coins/`, `src/bombs/` and `src/backgrounds/` hold extra variants that the game does not load yet. `src/sugar_crumble.png`, `src/sugar_melt.png` and `src/crystal_melt.png` are sprite sheets of 17 frames side by side, each the size of `sugar.png`. They show crystals crumbling into white sugar, and both kinds of sugar melting into caramel.
