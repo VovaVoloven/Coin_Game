@@ -1,4 +1,6 @@
 from pygame import Surface
+from typing import NamedTuple
+import pygame
 import settings
 
 class Flash:
@@ -36,4 +38,27 @@ class ColourFilter:
         
     def draw(self, screen: Surface, strength: float) -> None:
         self.surface.set_alpha(strength*self.MAX_OPACITY)
+        screen.blit(self.surface, (0, 0))
+        
+class GlowColours(NamedTuple):
+    start_colour: tuple[int, int, int]
+    end_colour:   tuple[int, int, int]
+        
+class Glow:
+    DEFAULT_WIDTH: int = 100
+
+    def __init__(self, colours: GlowColours, thickness: int) -> None:
+        self.surface    = Surface(settings.WINDOW_DIMENSIONS, pygame.SRCALPHA)
+        self.colours    = colours
+        self.thickness  = thickness
+        self.width      = self.DEFAULT_WIDTH
+        self.line_count = self.width//self.thickness
+    
+    def draw(self, screen: Surface, strength: float) -> None:
+        for i in range(self.line_count):
+            alpha = strength*(255-(i*(255/self.line_count)))
+            offset = i*self.thickness
+            position = (offset, offset)
+            size = (settings.WINDOW_WIDTH - 2 * offset, settings.WINDOW_HEIGHT - 2 * offset)
+            pygame.draw.rect(self.surface, (*self.colours.start_colour, alpha), (*position, *size), self.thickness)
         screen.blit(self.surface, (0, 0))
