@@ -15,7 +15,7 @@ def init():
     DEBUG  = False
 
     # Assets
-    global ICONS, SKINS, BACKGROUNDS, BACKGROUND_IMG
+    global ICONS, SKINS, HUD_IMAGES, FONTS, BACKGROUNDS, BACKGROUND_IMG
     ICONS = {
         'exit':                get_resource_path('src/exit.png'),
         'sugar':               get_resource_path('src/sugar.png'),
@@ -35,6 +35,14 @@ def init():
     SKINS = {
         'cookie': get_resource_path('src/cookie.png'),
         'tower':  get_resource_path('src/tower.png'),
+    }
+    
+    HUD_IMAGES = {
+        'hud_panel': get_resource_path('src/hud_panel.png')
+    }
+    
+    FONTS = {
+        'hud_font': get_resource_path('src/hud_font.ttf')
     }
     
     BACKGROUNDS = {
