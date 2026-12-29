@@ -114,7 +114,7 @@ def level_loop():
         
 
         # --- Drawing ---
-        screen.blit(settings.BACKGROUND_IMG, (0, 0))
+        screen.blit(room.background, (0, 0))
         settings.GAME_SPRITES.draw(screen)
         colour_filter.draw(screen, player.super_rush_strength)
         room.draw_glow(screen)

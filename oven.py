@@ -3,6 +3,7 @@ from pygame  import Surface, Color
 from typing  import NamedTuple
 from enum    import Enum, auto
 import settings
+import pygame
 
 class Phase(Enum):
     CALM    = auto()
@@ -20,6 +21,8 @@ class Oven:
     YELLOW = Color(255, 228, 37)
     RED    = Color(255, 37, 37)
     
+    BACKGROUND_KEY: str = "oven"
+    
     PHASE_RULES: dict[Phase, PhaseRules] = {
         Phase.CALM:    PhaseRules(duration=10.0, wanted_sugars=5),
         Phase.WARNING: PhaseRules(duration=3.0,  wanted_sugars=0),
@@ -31,6 +34,8 @@ class Oven:
         self.phase: Phase = Phase.CALM
         self.time_left: float = self.PHASE_RULES[Phase.CALM].duration
         self.glow = Glow(GlowColours(self.YELLOW, self.RED))
+        background_path = settings.BACKGROUNDS[self.BACKGROUND_KEY]
+        self.background = pygame.image.load(background_path).convert()
         
     @property
     def wanted_sugars(self) -> int:
