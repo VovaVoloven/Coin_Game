@@ -37,12 +37,12 @@ def level_loop():
     room = Oven()
 
     # 4) In-game “back to lobby” button
-    lobby_btn = Button('lobby',
+    lobby_button = Button('lobby_button',
         (settings.WINDOW_WIDTH-40, 20), action=lambda: settings.change_state(settings.STATE_LOBBY))
-    exit_btn  = Button('exit',(settings.WINDOW_WIDTH-40,  60), action=lambda: settings.change_state(settings.STATE_QUIT))
+    exit_button  = Button('exit_button',(settings.WINDOW_WIDTH-40,  60), action=lambda: settings.change_state(settings.STATE_QUIT))
     
-    settings.GAME_SPRITES.add(lobby_btn, exit_btn)
-    settings.BUTTONS.add(lobby_btn, exit_btn)
+    settings.GAME_SPRITES.add(lobby_button, exit_button)
+    settings.BUTTONS.add(lobby_button, exit_button)
 
     # 5) Main game loop
     while True:
@@ -65,8 +65,8 @@ def level_loop():
                     player.change_sugar_rush(amount)
 
             if ev.type == MOUSEBUTTONDOWN:
-                for btn in settings.BUTTONS:
-                    btn.handle_event(ev)
+                for button in settings.BUTTONS:
+                    button.handle_event(ev)
                     if settings.GAME_STATE == settings.STATE_QUIT:
                     # clean up if you like
                         return settings.STATE_QUIT
