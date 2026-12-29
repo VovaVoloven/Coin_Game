@@ -6,11 +6,11 @@ Solo personal project, built from scratch in April–May 2025 (original commits 
 
 ## Gameplay
 
-Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health and 5 sugars on screen. The room is an oven that keeps heating up: after 10 calm seconds the sugar starts to melt, 3 seconds later whatever is left turns into puddles of hot caramel, and after 5 more seconds the caramel is gone and fresh sugar appears.
+Pick a character in the lobby, then collect as much sugar as you can before your health runs out. You start with 100 health and 5 sugars on screen. The room is an oven that keeps heating up: after 10 calm seconds the sugar starts to melt, and 3 seconds later whatever is left turns into puddles of hot caramel. After 5 hot seconds the room cools down, and 1 second later the caramel is gone and fresh sugar appears. The edges of the screen glow from yellow to red as it heats up, and fade as it cools.
 
 | Item | Effect |
 |---|---|
-| Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new one appears, unless the oven is heating up |
+| Sugar | +1 collected, or +5 as crystal sugar during a super rush; raises your sugar rush by 10, which makes you faster; a new one appears while the oven is calm |
 | Hot caramel | −35 health; the puddle disappears and a health potion appears |
 | Health potion | +35 health, up to your maximum |
 | Max-health potion (from chest) | +35 maximum health and a full heal |
@@ -88,8 +88,8 @@ stateDiagram-v2
 | `persistence.py` | JSON save and load |
 | `game_over.py` | Game-over screen |
 | `preview_sprite.py` | Character preview in the lobby |
-| `effects.py` | Full-screen effects drawn over the game, such as the super rush flash |
-| `oven.py` | The oven room: its cycle of calm, warning and heat, which melts the sugar |
+| `effects.py` | Full-screen effects drawn over the game: the super rush flash and filter, and the glowing edges |
+| `oven.py` | The oven room: its cycle of calm, warning, heat and cooling, which melts the sugar |
 
 ## Implementation notes
 

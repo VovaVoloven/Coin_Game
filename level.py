@@ -117,6 +117,7 @@ def level_loop():
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
         colour_filter.draw(screen, player.super_rush_strength)
+        room.draw_glow(screen)
         hud.draw(screen, is_debug_on, player, room)
         flash.draw(screen)
         pygame.display.flip()

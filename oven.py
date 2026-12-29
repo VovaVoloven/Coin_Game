@@ -1,11 +1,14 @@
-from typing import NamedTuple
-from enum import Enum, auto
+from effects import Glow, GlowColours
+from pygame  import Surface, Color
+from typing  import NamedTuple
+from enum    import Enum, auto
 import settings
 
 class Phase(Enum):
     CALM    = auto()
     WARNING = auto()
     HOT     = auto()
+    COOLING = auto()
     
 class PhaseRules(NamedTuple):
     duration:      float
@@ -14,16 +17,20 @@ class PhaseRules(NamedTuple):
 class Oven:
     """A room that heats up again and again, and melts the sugar into caramel."""
     PHASES = list(Phase)
+    YELLOW = Color(255, 228, 37)
+    RED    = Color(255, 37, 37)
     
     PHASE_RULES: dict[Phase, PhaseRules] = {
-        Phase.CALM:    PhaseRules(10.0, 5),
-        Phase.WARNING: PhaseRules(3.0, 0),
-        Phase.HOT:     PhaseRules(5.0, 0)
+        Phase.CALM:    PhaseRules(duration=10.0, wanted_sugars=5),
+        Phase.WARNING: PhaseRules(duration=3.0,  wanted_sugars=0),
+        Phase.HOT:     PhaseRules(duration=5.0,  wanted_sugars=0),
+        Phase.COOLING: PhaseRules(duration=1.0,  wanted_sugars=0)
     }
     
     def __init__(self) -> None:
         self.phase: Phase = Phase.CALM
         self.time_left: float = self.PHASE_RULES[Phase.CALM].duration
+        self.glow = Glow(GlowColours(self.YELLOW, self.RED))
         
     @property
     def wanted_sugars(self) -> int:
@@ -31,12 +38,13 @@ class Oven:
         
     @property
     def hotness(self) -> float:
-        """How hot the room is: 0 in the calm, rising to 1 during the warning, 1 while hot."""
+        """How hot the room is, from 0 to 1: rises in the warning, stays at 1 while hot, falls while cooling."""
         if self.phase == Phase.WARNING:
-            strength = (self.PHASE_RULES[Phase.WARNING].duration-self.time_left)/self.PHASE_RULES[Phase.WARNING].duration
-            return strength
+            return (self.PHASE_RULES[Phase.WARNING].duration-self.time_left)/self.PHASE_RULES[Phase.WARNING].duration
         elif self.phase == Phase.HOT:
             return 1
+        elif self.phase == Phase.COOLING:
+            return self.time_left/self.PHASE_RULES[Phase.COOLING].duration
         else:
             return 0
     
@@ -56,3 +64,6 @@ class Oven:
                     
             self.phase = next_phase
             self.time_left = self.PHASE_RULES[next_phase].duration
+            
+    def draw_glow(self, screen: Surface) -> None:
+        self.glow.draw(screen, self.hotness)
