@@ -3,7 +3,7 @@
   "outputStyle": "Mentor",
   "permissions": {
     "deny": [
-      "Edit(/*.py)"
+      "Edit(/**/*.py)"
     ],
     "ask": [
       "Bash(pyinstaller:*)"

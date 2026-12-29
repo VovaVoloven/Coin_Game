@@ -17,7 +17,7 @@ def _get_save_paths():
     if getattr(sys, 'frozen', False):
         legacy_file = (Path(sys.executable).parent / 'save_data.json').resolve()
     else:
-        legacy_file = (Path(__file__).parent / 'save_data.json').resolve()
+        legacy_file = (Path(__file__).parent.parent / 'save_data.json').resolve()
 
     try:
         save_dir = Path.home() / ".coin_game"

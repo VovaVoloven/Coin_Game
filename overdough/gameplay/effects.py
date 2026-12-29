@@ -1,7 +1,7 @@
 from pygame import Surface, Color
 from typing import NamedTuple
 import pygame
-import settings
+import overdough.settings as settings
 
 class Flash:
     """A white flash over the whole screen that fades out."""

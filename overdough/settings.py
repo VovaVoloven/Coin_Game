@@ -1,5 +1,5 @@
 import pygame
-import persistence
+import overdough.persistence as persistence
 import sys
 from pathlib import Path
 
@@ -82,11 +82,11 @@ def init():
     GAME_STATE  = STATE_LOBBY
 
     # Objectives
-    from objective import ObjectiveManager, make_collect_objective
+    from overdough.gameplay.objective import ObjectiveManager, make_collect_objective
 
     # Collect 10 sugars → a chest with two potions appears in the middle
     def spawn_reward_chest():
-        from game_elements import Chest, MaxHealthPotion, ReduceSpeedPotion
+        from overdough.gameplay.game_elements import Chest, MaxHealthPotion, ReduceSpeedPotion
         sw, sh = WINDOW_DIMENSIONS
         Chest.spawn(GAME_SPRITES, CHESTS, position=(sw//2, sh//2), reward_specs=[
         (MaxHealthPotion, 1),    # spawn 1 max health potions
@@ -129,4 +129,4 @@ def reset():
 def get_resource_path(relative_path):
     if getattr(sys, 'frozen', False) and hasattr(sys, "_MEIPASS"):
         return (Path(sys._MEIPASS) / relative_path).resolve()
-    return (Path(__file__).parent / relative_path).resolve()
+    return (Path(__file__).parent.parent / relative_path).resolve()

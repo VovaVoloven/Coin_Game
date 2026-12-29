@@ -73,23 +73,26 @@ stateDiagram-v2
     QUIT --> [*]
 ```
 
-| Module | Responsibility |
-|---|---|
-| `main.py` | Entry point; wires states to handlers and runs the state machine |
-| `fsm.py` | Minimal state machine |
-| `settings.py` | Window, asset paths, shared game state, sprite groups, objective setup |
-| `lobby.py` | Character-selection screen |
-| `level.py` | Game loop (60 FPS, delta-time based) |
-| `character.py` | The player's movement, sugar rush and health |
-| `game_elements.py` | `Obstacle` base class with a shared `spawn()`; sugar, caramel, potions, chest, buttons |
-| `collisions.py` | Spatial-hash broad phase, then exact rectangle checks |
-| `objective.py` | Objective system and `ObjectiveManager` |
-| `hud.py` | Score and health display |
-| `persistence.py` | JSON save and load |
-| `game_over.py` | Game-over screen |
-| `preview_sprite.py` | Character preview in the lobby |
-| `effects.py` | Full-screen effects drawn over the game: the super rush flash and filter, and the glowing edges |
-| `oven.py` | The oven room: its cycle of calm, warning, heat and cooling, which melts the sugar |
+`main.py` starts the game from the main folder. The rest of the code is in the `overdough` package:
+
+| Folder | Module | Responsibility |
+|---|---|---|
+| main folder | `main.py` | Entry point; wires states to handlers and runs the state machine |
+| `overdough/` | `settings.py` | Window, asset paths, shared game state, sprite groups, objective setup |
+| | `persistence.py` | JSON save and load |
+| | `fsm.py` | Minimal state machine |
+| `overdough/screens/` | `lobby.py` | Character-selection screen |
+| | `level.py` | Game loop (60 FPS, delta-time based) |
+| | `game_over.py` | Game-over screen |
+| `overdough/gameplay/` | `character.py` | The player's movement, sugar rush and health |
+| | `game_elements.py` | `Obstacle` base class with a shared `spawn()`; sugar, caramel, potions, chest |
+| | `oven.py` | The oven room: its cycle of calm, warning, heat and cooling, which melts the sugar |
+| | `objective.py` | Objective system and `ObjectiveManager` |
+| | `collisions.py` | Spatial-hash broad phase, then exact rectangle checks |
+| | `effects.py` | Full-screen effects drawn over the game: the super rush flash and filter, and the glowing edges |
+| `overdough/ui/` | `hud.py` | Score, health and sugar rush display on its panel |
+| | `button.py` | Clickable buttons for the lobby and the level |
+| | `preview_sprite.py` | Character preview in the lobby |
 
 ## Implementation notes
 
@@ -106,7 +109,7 @@ stateDiagram-v2
 - **Objectives:**
   - Each objective pairs a check function with a reward callback, and `ObjectiveManager` runs them in sequence.
   - Factories exist for "collect N sugars" and "survive N seconds" objectives.
-- **Path handling:** asset and save paths resolve relative to the code, or to PyInstaller's bundle directory, so the game runs from any working directory and as a frozen executable.
+- **Path handling:** asset paths start from the main folder, or from PyInstaller's bundle directory, so the game runs from any working directory and as a frozen executable.
 
 ## Development notes
 

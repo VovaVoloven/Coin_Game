@@ -1,9 +1,8 @@
-import sys, pygame
-from character import Character
+import pygame
 from pygame.locals import *
-import settings
-from game_elements import Button
-from preview_sprite import PreviewSprite  
+import overdough.settings as settings
+from overdough.ui.button import Button
+from overdough.ui.preview_sprite import PreviewSprite  
 from pygame.font import SysFont
 
 def lobby_screen():

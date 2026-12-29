@@ -1,13 +1,14 @@
-from game_elements import Sugar, Obstacle, ReduceSpeedPotion, Button
-from pygame.locals import QUIT, MOUSEBUTTONDOWN
-from effects       import Flash, ColourFilter
-from collisions    import check_collisions
-from objective     import ObjectiveManager
-from game_over     import show_game_over
-from character     import Character
-from oven          import Oven
-from hud           import HUD
-import settings
+from overdough.gameplay.game_elements import Sugar, Obstacle, ReduceSpeedPotion
+from pygame.locals                    import QUIT, MOUSEBUTTONDOWN
+from overdough.gameplay.effects       import Flash, ColourFilter
+from overdough.gameplay.collisions    import check_collisions
+from overdough.gameplay.objective     import ObjectiveManager
+from overdough.screens.game_over      import show_game_over
+from overdough.gameplay.character     import Character
+from overdough.ui.button              import Button
+from overdough.gameplay.oven          import Oven
+from overdough.ui.hud                 import HUD
+import overdough.settings as settings
 import pygame
 
 def top_up(wanted_class: type[Obstacle], wanted_count: int) -> None:

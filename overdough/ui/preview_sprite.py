@@ -1,5 +1,5 @@
 import pygame
-import settings
+import overdough.settings as settings
 
 class PreviewSprite(pygame.sprite.Sprite):
 
