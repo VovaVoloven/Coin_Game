@@ -116,6 +116,6 @@ The repo's Claude Code settings deny AI edits to the Python source files and ask
 
 ## Art
 
-The pixel art in `src/` was made for this game with AI assistance (Claude), replacing earlier placeholder images. It uses 4-pixel blocks, or 2-pixel blocks for the small Lobby and Exit buttons.
+The pixel art in `src/` was made for this game with AI assistance (Claude), replacing earlier placeholder images. It uses 4-pixel blocks, or 2-pixel blocks for the Lobby and Exit buttons and the HUD. `src/hud_font.ttf` is a pixel font made the same way, and it is only sharp at sizes that are multiples of 10.
 
 An image's size sets its hit area, so keep a replacement image the same size as the original. `src/backgrounds/floor_tray.png` is the floor of the oven room, and `src/background.png` is the lobby's. `src/skins/`, `src/coins/`, `src/bombs/` and the other files in `src/backgrounds/` hold extra variants that the game does not load yet. `src/sugar_crumble.png`, `src/sugar_melt.png` and `src/crystal_melt.png` are sprite sheets of 17 frames side by side, each the size of `sugar.png`. They show crystals crumbling into white sugar, and both kinds of sugar melting into caramel.

@@ -1,10 +1,11 @@
 from pygame import Surface
-from pygame.font import SysFont, Font
+from pygame.font import Font
 from typing import NamedTuple
 from character import Character
 from objective import ObjectiveManager
 from oven import Oven
 import settings
+import pygame
 import math
 
 class Row(NamedTuple):
@@ -12,12 +13,27 @@ class Row(NamedTuple):
     text:     str
     colour:   tuple[int, int, int]
     debug:    bool = False
+    
+class Position(NamedTuple):
+    x:   int
+    y:   int
 
 class HUD:
+    PANEL_KEY: str      = "hud_panel"
+    FONT_KEY:      str      = "hud_font"
+    FONT_SIZE:     int      = 20
+    ROW_STEP:      int      = 24
+    FIRST_ROW_POS: Position = Position(26, 22)
+    PANEL_POS:     Position = Position(10, 10)
+    
     def __init__(self):
-        self.font:  Font = SysFont('Arial', 24)
-        self._last: dict[str, str] = {}
-        self._surf: dict[str, Surface]= {}
+        font_path                      = settings.FONTS[self.FONT_KEY]
+        panel_path                 = settings.HUD_IMAGES[self.PANEL_KEY]
+        
+        self.font:  Font               = Font(font_path, self.FONT_SIZE)
+        self.panel: Surface            = pygame.image.load(panel_path).convert_alpha()
+        self._last: dict[str, str]     = {}
+        self._surf: dict[str, Surface] = {}
 
     def draw(self, screen: Surface, debug: bool, player: Character, room: Oven) -> None:
         """
@@ -26,7 +42,7 @@ class HUD:
         The rows are rebuilt every frame so their values are live. A row is
         only rendered again when its text changes.
         """
-        pos_y             = 10 
+        pos_y             = self.FIRST_ROW_POS.y 
         best              = max(settings.points, settings.high_score)
         current_speed     = player.vel.length()
         current_objective = ObjectiveManager.get_current_objective()
@@ -60,13 +76,15 @@ class HUD:
             ]
         )
         
+        screen.blit(self.panel, self.PANEL_POS)
+        
         for row in rows:
 
             if row.debug and not debug:
                 continue
             if row.text != self._last.get(row.key, None):
-                self._surf[row.key] = self.font.render(row.text, True, row.colour)
+                self._surf[row.key] = self.font.render(row.text, False, row.colour)
                 self._last[row.key] = row.text
                 
-            screen.blit(self._surf[row.key], (10, pos_y))
-            pos_y += 30
+            screen.blit(self._surf[row.key], (self.FIRST_ROW_POS.x, pos_y))
+            pos_y += self.ROW_STEP
