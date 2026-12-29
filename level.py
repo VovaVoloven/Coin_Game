@@ -1,6 +1,6 @@
 from game_elements import Sugar, Obstacle, ReduceSpeedPotion, Button
 from pygame.locals import QUIT, MOUSEBUTTONDOWN
-from effects       import Flash, ColourFilter, Glow, GlowColours
+from effects       import Flash, ColourFilter
 from collisions    import check_collisions
 from objective     import ObjectiveManager
 from game_over     import show_game_over
@@ -28,7 +28,6 @@ def level_loop():
 
     hud = HUD()
     flash = Flash()
-    oven_glow = Glow(GlowColours((255, 228, 37), (255, 37, 37)), 4)
     colour_filter = ColourFilter()
     
     # 2) Create & add the player
@@ -118,7 +117,7 @@ def level_loop():
         screen.blit(settings.BACKGROUND_IMG, (0, 0))
         settings.GAME_SPRITES.draw(screen)
         colour_filter.draw(screen, player.super_rush_strength)
-        oven_glow.draw(screen, room.hotness)
+        room.draw_glow(screen)
         hud.draw(screen, is_debug_on, player, room)
         flash.draw(screen)
         pygame.display.flip()
