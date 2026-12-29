@@ -24,17 +24,17 @@ def lobby_screen():
         settings.selected_skin = keys[(idx + dir) % len(keys)]
 
     # Buttons
-    exit_btn  = Button('exit',       ( 60,  60), action=lambda: settings.change_state(settings.STATE_QUIT))
-    left_btn  = Button('buttonLeft', (w//2 -200, h//2), action=lambda: scroll(-1))
-    right_btn = Button('buttonRight',(w//2 +200, h//2), action=lambda: scroll( 1))
-    start_btn = Button('start',      (w//2,      h -100), action=lambda: settings.change_state(settings.STATE_PLAY))
+    exit_button  = Button('exit_button',  (60,  60),        action=lambda: settings.change_state(settings.STATE_QUIT))
+    left_button  = Button('left_button',  (w//2-200, h//2), action=lambda: scroll(-1))
+    right_button = Button('right_button', (w//2+200, h//2), action=lambda: scroll( 1))
+    start_button = Button('start_button', (w//2, h -100),   action=lambda: settings.change_state(settings.STATE_PLAY))
 
     # Preview sprite
     preview = PreviewSprite((w//2, h//2 - 40))
 
     # Add to groups
-    for btn in (exit_btn, left_btn, right_btn, start_btn):
-        btn.add_to_groups(settings.LOBBY_SPRITES, settings.BUTTONS)
+    for button in (exit_button, left_button, right_button, start_button):
+        button.add_to_groups(settings.LOBBY_SPRITES, settings.BUTTONS)
     preview.add_to_groups(settings.LOBBY_SPRITES)
 
     # Main lobby loop
@@ -54,8 +54,8 @@ def lobby_screen():
                 return settings.STATE_QUIT
             
             if event.type == MOUSEBUTTONDOWN:
-                for btn in settings.BUTTONS:
-                    btn.handle_event(event)
+                for button in settings.BUTTONS:
+                    button.handle_event(event)
                     if settings.GAME_STATE == settings.STATE_QUIT:
                     # clean up if you like
                         return settings.STATE_QUIT

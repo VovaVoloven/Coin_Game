@@ -17,38 +17,38 @@ def init():
     # Assets
     global ICONS, SKINS, HUD_IMAGES, FONTS, BACKGROUNDS, BACKGROUND_IMG
     ICONS = {
-        'exit':                get_resource_path('src/exit.png'),
-        'sugar':               get_resource_path('src/sugar.png'),
-        'sugar_crumble':       get_resource_path('src/sugar_crumble.png'),
-        'sugar_melt':          get_resource_path('src/sugar_melt.png'),
-        'crystal_melt':        get_resource_path('src/crystal_melt.png'),
-        'caramel':             get_resource_path('src/caramel.png'),
-        'health_potion':       get_resource_path('src/health_potion.png'),
-        'max_health_potion':   get_resource_path('src/max_health_potion.png'),
-        'reduce_speed_potion': get_resource_path('src/reduce_speed_potion.png'),
-        'buttonRight':         get_resource_path('src/buttonRight.png'),
-        'buttonLeft':          get_resource_path('src/buttonLeft.png'),
-        'start':               get_resource_path('src/start.png'),
-        'lobby':               get_resource_path('src/lobby.png'),
-        'chest':               get_resource_path('src/chest.png'),
+        'sugar':               get_resource_path('assets/images/items/sugar.png'),
+        'sugar_crumble':       get_resource_path('assets/images/items/sugar_crumble.png'),
+        'sugar_melt':          get_resource_path('assets/images/items/sugar_melt.png'),
+        'crystal_melt':        get_resource_path('assets/images/items/crystal_melt.png'),
+        'caramel':             get_resource_path('assets/images/items/caramel.png'),
+        'health_potion':       get_resource_path('assets/images/items/health_potion.png'),
+        'max_health_potion':   get_resource_path('assets/images/items/max_health_potion.png'),
+        'reduce_speed_potion': get_resource_path('assets/images/items/reduce_speed_potion.png'),
+        'chest':               get_resource_path('assets/images/items/chest.png'),
+        'exit_button':         get_resource_path('assets/images/ui/exit_button.png'),
+        'right_button':        get_resource_path('assets/images/ui/right_button.png'),
+        'left_button':         get_resource_path('assets/images/ui/left_button.png'),
+        'start_button':        get_resource_path('assets/images/ui/start_button.png'),
+        'lobby_button':        get_resource_path('assets/images/ui/lobby_button.png')
     }
     SKINS = {
-        'cookie': get_resource_path('src/cookie.png'),
-        'tower':  get_resource_path('src/tower.png'),
+        'cookie': get_resource_path('assets/images/characters/cookie.png'),
+        'tower':  get_resource_path('assets/images/characters/tower.png'),
     }
     
     HUD_IMAGES = {
-        'hud_panel': get_resource_path('src/hud_panel.png')
+        'hud_panel': get_resource_path('assets/images/ui/hud_panel.png')
     }
     
     FONTS = {
-        'hud_font': get_resource_path('src/hud_font.ttf')
+        'hud_font': get_resource_path('assets/fonts/hud_font.ttf')
     }
     
     BACKGROUNDS = {
-        'oven': get_resource_path('src/backgrounds/floor_tray.png')
+        'oven': get_resource_path('assets/images/backgrounds/floor_tray.png')
     }
-    BACKGROUND_IMG = pygame.image.load(get_resource_path('src/background.png')).convert()
+    BACKGROUND_IMG = pygame.image.load(get_resource_path('assets/images/backgrounds/floor_stone.png')).convert()
 
     # Game state
     global points, session_high
