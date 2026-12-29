@@ -1,4 +1,4 @@
-import settings
+import overdough.settings as settings
 
 # --- Spatial Hash Implementation ---
 class SpatialHash:

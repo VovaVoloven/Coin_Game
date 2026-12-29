@@ -1,8 +1,8 @@
-import settings
+import overdough.settings as settings
 import pygame
-from lobby import lobby_screen
-from level import level_loop
-from fsm import StateMachine
+from overdough.screens.lobby import lobby_screen
+from overdough.screens.level import level_loop
+from overdough.fsm import StateMachine
 
 def main():
     settings.init()

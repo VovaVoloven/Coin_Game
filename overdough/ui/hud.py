@@ -1,10 +1,10 @@
 from pygame import Surface
 from pygame.font import Font
 from typing import NamedTuple
-from character import Character
-from objective import ObjectiveManager
-from oven import Oven
-import settings
+from overdough.gameplay.character import Character
+from overdough.gameplay.objective import ObjectiveManager
+from overdough.gameplay.oven import Oven
+import overdough.settings as settings
 import pygame
 import math
 

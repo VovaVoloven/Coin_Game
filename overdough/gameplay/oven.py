@@ -1,8 +1,8 @@
-from effects import Glow, GlowColours
+from overdough.gameplay.effects import Glow, GlowColours
 from pygame  import Surface, Color
 from typing  import NamedTuple
 from enum    import Enum, auto
-import settings
+import overdough.settings as settings
 import pygame
 
 class Phase(Enum):

@@ -1,6 +1,6 @@
 import pygame
 from pygame.font import SysFont
-import settings
+import overdough.settings as settings
 
 def show_game_over(screen):
     best = max(settings.session_high, settings.high_score)
